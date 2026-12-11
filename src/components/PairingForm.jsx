@@ -3,6 +3,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import PortraitUpload from "@/components/PortraitUpload";
 import FileFormatSelect from "@/components/FileFormatSelect";
+import AthleteSearch from "@/components/AthleteSearch";
 
 function Step({ index, title, children }) {
   return (
@@ -41,6 +42,10 @@ export default function PairingForm({ value, onChange, onSubmit, submitting }) {
           placeholder="Jordan Ellis"
           maxLength={120}
           className="h-12 rounded-xl border-input bg-background/60 px-4 text-[15px] placeholder:text-muted-foreground/60 focus-visible:ring-primary/30"
+        />
+        <AthleteSearch
+          selected={value.athleteName}
+          onSelect={(athleteName) => onChange({ athleteName })}
         />
       </Step>
 

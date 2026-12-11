@@ -142,3 +142,100 @@ No text, no headline, no watermark, no extra logos.`;
 
     return base44.entities.Ad.update(data.id, { ad_image_url: url, status: "ready" });
   });
+
+const NOTION_DATABASE_ID = "43309642-475a-8107-a7cc-dce2eadd5443";
+
+function formatNotionProperty(prop) {
+  if (!prop) return "";
+  switch (prop.type) {
+    case "title":
+      return (prop.title || []).map((part) => part.plain_text).join("").trim();
+    case "rich_text":
+      return (prop.rich_text || []).map((part) => part.plain_text).join("").trim();
+    case "select":
+      return prop.select?.name || "";
+    case "status":
+      return prop.status?.name || "";
+    case "multi_select":
+      return (prop.multi_select || []).map((option) => option.name).join(", ");
+    case "number":
+      return prop.number === null || prop.number === undefined ? "" : String(prop.number);
+    case "checkbox":
+      return prop.checkbox ? "Yes" : "";
+    case "date":
+      return prop.date?.start || "";
+    case "url":
+      return prop.url || "";
+    case "email":
+      return prop.email || "";
+    case "phone_number":
+      return prop.phone_number || "";
+    case "people":
+      return (prop.people || []).map((person) => person.name).filter(Boolean).join(", ");
+    case "formula": {
+      const formula = prop.formula || {};
+      if (typeof formula.string === "string") return formula.string;
+      if (typeof formula.number === "number") return String(formula.number);
+      return formula.boolean ? "Yes" : "";
+    }
+    case "files":
+      return (prop.files || []).map((file) => file.name).filter(Boolean).join(", ");
+    default:
+      return "";
+  }
+}
+
+export const searchAthletes = createServerFn({ method: "POST" })
+  .middleware([requireUser])
+  .validator(z.object({ query: z.string().trim().max(120) }))
+  .handler(async ({ data, context }) => {
+    const connection = await context
+      .getBase44()
+      .asServiceRole.connectors.getConnection("notion")
+      .catch(() => null);
+    if (!connection) return { connected: false, results: [] };
+
+    const headers = {
+      Authorization: `Bearer ${connection.accessToken}`,
+      "Notion-Version": "2025-09-03",
+      "Content-Type": "application/json",
+    };
+
+    const databaseRes = await fetch(`https://api.notion.com/v1/databases/${NOTION_DATABASE_ID}`, { headers });
+    if (!databaseRes.ok) throw new Error(`Notion ${databaseRes.status}`);
+    const database = await databaseRes.json();
+    const dataSourceId = database.data_sources?.[0]?.id;
+    if (!dataSourceId) return { connected: true, results: [] };
+
+    const schemaRes = await fetch(`https://api.notion.com/v1/data_sources/${dataSourceId}`, { headers });
+    if (!schemaRes.ok) throw new Error(`Notion ${schemaRes.status}`);
+    const schema = await schemaRes.json();
+    const properties = schema.properties || {};
+    const titleKey = Object.entries(properties).find(([, prop]) => prop.type === "title")?.[0];
+
+    const body = { page_size: 20 };
+    if (data.query && titleKey) {
+      body.filter = { property: titleKey, title: { contains: data.query } };
+    }
+
+    const rowsRes = await fetch(`https://api.notion.com/v1/data_sources/${dataSourceId}/query`, {
+      method: "POST",
+      headers,
+      body: JSON.stringify(body),
+    });
+    if (!rowsRes.ok) throw new Error(`Notion ${rowsRes.status}`);
+    const rows = await rowsRes.json();
+
+    const results = (rows.results || []).map((page) => {
+      const pageProperties = page.properties || {};
+      const name = (titleKey && formatNotionProperty(pageProperties[titleKey])) || "Untitled athlete";
+      const details = Object.entries(pageProperties)
+        .filter(([key, prop]) => key !== titleKey && prop.type !== "title")
+        .map(([key, prop]) => ({ label: key, value: formatNotionProperty(prop) }))
+        .filter((detail) => detail.value)
+        .slice(0, 3);
+      return { id: page.id, name, details };
+    });
+
+    return { connected: true, results };
+  });
