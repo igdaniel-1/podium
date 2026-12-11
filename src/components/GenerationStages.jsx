@@ -17,7 +17,7 @@ export default function GenerationStages({ stage }) {
   return (
     <div className="rounded-[26px] border border-border/80 bg-card p-7 sm:p-9">
       <p className="text-[10px] uppercase tracking-[0.24em] text-muted-foreground">In the studio</p>
-      <h2 className="mt-3 font-display text-2xl leading-snug text-foreground">
+      <h2 className="mt-3 font-display text-2xl text-foreground">
         Composing your advertisement
       </h2>
       <ul className="mt-7 space-y-4">
@@ -43,7 +43,7 @@ export default function GenerationStages({ stage }) {
               </span>
               <span
                 className={cn(
-                  "text-[14px] leading-relaxed transition-colors",
+                  "text-[15px] leading-relaxed transition-colors",
                   status === "pending" ? "text-muted-foreground/60" : "text-foreground",
                 )}
               >
@@ -53,7 +53,7 @@ export default function GenerationStages({ stage }) {
           );
         })}
       </ul>
-      <p className="mt-8 border-t border-border/70 pt-5 text-[11px] leading-relaxed text-muted-foreground">
+      <p className="mt-8 border-t border-border/70 pt-5 text-[15px] leading-relaxed text-muted-foreground">
         The image usually takes around fifteen seconds. Keep this page open.
       </p>
     </div>

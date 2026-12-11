@@ -43,7 +43,7 @@ export default function Layout({ children }) {
           <button
             type="button"
             onClick={() => logout()}
-            className="flex items-center gap-2 rounded-full px-3 py-1.5 text-[13px] text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+            className="flex items-center gap-2 rounded-full px-3 py-1.5 font-label text-[13px] text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
           >
             <LogOut className="h-3.5 w-3.5" strokeWidth={1.6} />
             Sign out

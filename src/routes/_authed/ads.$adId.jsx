@@ -101,7 +101,7 @@ function AdPage() {
           ) : stage === "error" ? (
             <div className="flex aspect-[4/5] w-full flex-col items-center justify-center gap-3 rounded-[26px] border border-dashed border-border bg-card/60 px-8 text-center">
               <p className="font-display text-2xl text-foreground">The studio stalled.</p>
-              <p className="max-w-xs text-[13px] leading-relaxed text-muted-foreground">
+              <p className="max-w-xs text-[15px] leading-relaxed text-muted-foreground">
                 {error || "Something went wrong while composing the ad."}
               </p>
             </div>
@@ -119,10 +119,10 @@ function AdPage() {
           {ad ? (
             <div>
               <p className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground">Slogan</p>
-              <p className="mt-4 font-display text-[30px] italic leading-[1.18] tracking-[-0.01em] text-foreground sm:text-[36px]">
+              <p className="mt-4 font-display text-[30px] text-foreground sm:text-[36px]">
                 {ad.slogan || "—"}
               </p>
-              <p className="mt-4 text-[13px] leading-relaxed text-muted-foreground">
+              <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
                 {ad.sephora_brand ? `${ad.sephora_brand} · ` : ""}
                 {ad.sephora_product_name || ad.product_name}
               </p>
@@ -136,7 +136,7 @@ function AdPage() {
           {ad?.person_description ? (
             <div className="rounded-[22px] border border-border/80 bg-card p-5">
               <p className="text-[10px] uppercase tracking-[0.24em] text-muted-foreground">The person</p>
-              <p className="mt-3 text-[13px] leading-relaxed text-foreground/80">{ad.person_description}</p>
+              <p className="mt-3 text-[15px] leading-relaxed text-foreground/80">{ad.person_description}</p>
             </div>
           ) : null}
 
@@ -145,14 +145,14 @@ function AdPage() {
               <button
                 type="button"
                 onClick={regenerate}
-                className="inline-flex h-10 items-center gap-2 rounded-full border border-border px-5 text-[12.5px] font-medium text-foreground transition-colors hover:border-primary/40 hover:text-primary"
+                className="inline-flex h-10 items-center gap-2 rounded-full border border-border px-5 text-[15px] font-medium text-foreground transition-colors hover:border-primary/40 hover:text-primary"
               >
                 <RefreshCw className="h-3.5 w-3.5" strokeWidth={1.8} />
                 Regenerate image
               </button>
               <Link
                 to="/"
-                className="inline-flex h-10 items-center rounded-full bg-foreground px-5 text-[12.5px] font-medium text-background transition-colors hover:bg-primary"
+                className="inline-flex h-10 items-center rounded-full bg-foreground px-5 text-[15px] font-medium text-background transition-colors hover:bg-primary"
               >
                 New pairing
               </Link>
@@ -163,7 +163,7 @@ function AdPage() {
             <button
               type="button"
               onClick={run}
-              className="inline-flex h-10 items-center gap-2 rounded-full bg-foreground px-5 text-[12.5px] font-medium text-background transition-colors hover:bg-primary"
+              className="inline-flex h-10 items-center gap-2 rounded-full bg-foreground px-5 text-[15px] font-medium text-background transition-colors hover:bg-primary"
             >
               <RefreshCw className="h-3.5 w-3.5" strokeWidth={1.8} />
               Try again

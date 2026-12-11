@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Unbounded:wght@300&display=swap");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -29,9 +31,10 @@
     --chart-4: 43 60% 62%;
     --chart-5: 27 70% 62%;
     --radius: 0.85rem;
-    --font-heading: "Fraunces", ui-serif, Georgia, serif;
-    --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
-    --font-display: "Fraunces", ui-serif, Georgia, serif;
+    --font-heading: "Unbounded", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Fraunces", ui-serif, Georgia, serif;
+    --font-display: "Unbounded", ui-sans-serif, system-ui, sans-serif;
+    --font-label: "Inter", ui-sans-serif, system-ui, sans-serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
     --sidebar-background: 40 30% 96%;
     --sidebar-foreground: 28 12% 20%;
@@ -71,6 +74,22 @@
     @apply border-border outline-ring/50;
   }
 
+  /* Headlines: Unbounded Light, all caps, slightly tighter leading. */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    line-height: 1.1;
+  }
+
+  /* Micro-labels, stats and scores keep the sans face. */
+  .uppercase {
+    font-family: var(--font-label);
+  }
+
   html {
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -84,4 +103,25 @@
   ::selection {
     background: hsl(var(--primary) / 0.18);
   }
+}
+
+@layer components {
+  /* Screen titles and ad headlines share one display treatment. */
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    line-height: 1.1;
+  }
+}
+
+/* Body copy never drops below 15px, so the serif stays readable. */
+.text-sm {
+  font-size: 0.9375rem;
+}
+
+.text-xs {
+  font-size: 0.9375rem;
+  line-height: 1.5;
 }

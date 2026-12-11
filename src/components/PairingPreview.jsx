@@ -29,7 +29,7 @@ export default function PairingPreview({ productName, athleteName, personDescrip
           <p className="text-[10px] uppercase tracking-[0.24em] text-[hsl(40_20%_70%)]">Product</p>
           <h2
             className={cn(
-              "mt-2 font-display text-[26px] leading-[1.15] tracking-[-0.01em] sm:text-[30px]",
+              "mt-2 font-display text-[26px] sm:text-[30px]",
               productName ? "text-[hsl(40_33%_96%)]" : "text-[hsl(40_20%_70%)]/50",
             )}
           >
@@ -41,7 +41,7 @@ export default function PairingPreview({ productName, athleteName, personDescrip
           <p className="mt-5 text-[10px] uppercase tracking-[0.24em] text-[hsl(40_20%_70%)]">Athlete</p>
           <p
             className={cn(
-              "mt-1 font-display text-[19px] leading-tight",
+              "mt-1 font-display text-[19px]",
               athleteName ? "text-[hsl(40_33%_96%)]" : "text-[hsl(40_20%_70%)]/50",
             )}
           >
@@ -50,7 +50,7 @@ export default function PairingPreview({ productName, athleteName, personDescrip
 
           <p
             className={cn(
-              "mt-3 text-[13.5px] leading-relaxed",
+              "mt-3 text-[15px] leading-relaxed",
               personDescription ? "text-[hsl(40_20%_86%)]" : "text-[hsl(40_20%_70%)]/50",
             )}
           >
@@ -59,7 +59,7 @@ export default function PairingPreview({ productName, athleteName, personDescrip
         </div>
       </div>
 
-      <p className="mt-4 text-[11px] leading-relaxed text-muted-foreground">
+      <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
         After saving, we find the top-ranked version at Sephora, write the slogan, and paint the ad.
       </p>
     </div>

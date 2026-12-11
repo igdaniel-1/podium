@@ -14,7 +14,7 @@ export default function AdCanvas({ ad }) {
           <p className="text-[10px] uppercase tracking-[0.28em] text-white/60">
             {ad.sephora_brand || "Sephora"}
           </p>
-          <p className="mt-2 max-w-md font-display text-[24px] italic leading-[1.2] text-white sm:text-[28px]">
+          <p className="mt-2 max-w-md font-display text-[24px] text-white sm:text-[28px]">
             {ad.slogan}
           </p>
         </div>
