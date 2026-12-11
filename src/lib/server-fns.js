@@ -229,11 +229,15 @@ export const searchAthletes = createServerFn({ method: "POST" })
     const results = (rows.results || []).map((page) => {
       const pageProperties = page.properties || {};
       const name = (titleKey && formatNotionProperty(pageProperties[titleKey])) || "Untitled athlete";
-      const details = Object.entries(pageProperties)
+      const entries = Object.entries(pageProperties)
         .filter(([key, prop]) => key !== titleKey && prop.type !== "title")
         .map(([key, prop]) => ({ label: key, value: formatNotionProperty(prop) }))
-        .filter((detail) => detail.value)
-        .slice(0, 3);
+        .filter((detail) => detail.value);
+      const preferredKeys = ["Sport", "Priority", "Instagram followers"];
+      const details = [
+        ...preferredKeys.map((key) => entries.find((detail) => detail.label === key)).filter(Boolean),
+        ...entries.filter((detail) => !preferredKeys.includes(detail.label)),
+      ].slice(0, 3);
       return { id: page.id, name, details };
     });
 
