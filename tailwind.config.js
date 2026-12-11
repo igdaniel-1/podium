@@ -69,6 +69,7 @@ export default {
   			body: ['var(--font-body)'],
   			display: ['var(--font-display)'],
   			label: ['var(--font-label)'],
+  			campaign: ['var(--font-campaign)'],
   			mono: ['var(--font-mono)']
   		},
   		keyframes: {

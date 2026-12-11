@@ -124,7 +124,7 @@ The first reference image is the model: preserve their face, hair, age, build, s
 ${productLine}
 Composition: vertical ${ad.file_aspect_ratio || "4:5"} advertising frame${ad.file_format ? ` for ${ad.file_format}` : ""}, the model from the chest up at a three-quarter angle, holding the product up near the face so it is clearly visible and in focus, with calm negative space in the upper third.
 Lighting: soft directional studio light with a warm rim light, gentle shadow, neutral gradient backdrop.
-Style: luxury cosmetics campaign photography, shallow depth of field, crisp skin texture and packaging detail, editorial colour grade.
+Style: luxury cosmetics campaign photography, shallow depth of field, crisp skin texture and packaging detail, editorial colour grade. Follow the brand's own campaign aesthetic and the retailer's presentation of that product, not any house style of the studio that commissioned it.
 No text, no headline, no watermark, no extra logos.`;
 
     const references = ad.sephora_image_url ? [signed_url, ad.sephora_image_url] : [signed_url];
