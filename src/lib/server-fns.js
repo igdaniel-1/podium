@@ -27,6 +27,8 @@ export const createAd = createServerFn({ method: "POST" })
       athleteName: z.string().trim().min(1).max(120),
       personDescription: z.string().trim().min(1).max(1200),
       personImageUri: z.string().min(1).max(600),
+      fileFormat: z.string().trim().min(1).max(160),
+      fileAspectRatio: z.string().trim().min(1).max(20),
     }),
   )
   .handler(async ({ data, context }) => {
@@ -35,6 +37,8 @@ export const createAd = createServerFn({ method: "POST" })
       athlete_name: data.athleteName,
       person_description: data.personDescription,
       person_image_uri: data.personImageUri,
+      file_format: data.fileFormat,
+      file_aspect_ratio: data.fileAspectRatio,
       status: "draft",
     });
     return { id: ad.id };
@@ -55,24 +59,25 @@ export const researchProduct = createServerFn({ method: "POST" })
 
 The client typed this product: "${ad.product_name}"
 
-TASK 1 — Find the top-ranked version at Sephora.
-Search sephora.com for this product and identify the single best-ranked match sold at Sephora in the US: the best-selling and highest-rated / most-reviewed version of that product type. Prefer a match from the same brand when that brand is sold at Sephora; if it is not, choose the closest top-ranked equivalent and say so in match_note.
+TASK 1 — Find this exact product on the web.
+The client typed this product: "${ad.product_name}"
+Search the web for that specific product — the exact brand, product line and variant they named, not a similar or better-selling alternative. Use the brand's own product page or a major retailer listing for it.
 Report:
-- product_name: the exact product name as Sephora lists it
+- product_name: the exact product name as the page lists it
 - brand: the brand name
 - price: the current price, formatted like "$42.00"
 - rating: the star rating as a number, e.g. 4.6
 - review_count: the number of reviews as a plain number
-- product_url: the full sephora.com product page URL
-- image_url: the product image URL from Sephora if you can find one, otherwise an empty string
-- match_note: one sentence (max 25 words) on why this is the top-ranked pick
-- found: true if you found it on Sephora, otherwise false
+- product_url: the full URL of the page you used
+- image_url: the product image URL from that page if you can find one, otherwise an empty string
+- match_note: one sentence (max 25 words) describing the exact product you found and where you found it
+- found: true if you found this specific product, otherwise false
 
 TASK 2 — Write the advertising slogan.
-Write one slogan for a beauty advertisement that pairs that product with this athlete.
+Write one slogan for a beauty advertisement that pairs the product you found in TASK 1 with this athlete.
 Athlete name: "${ad.athlete_name || "the athlete"}"
 Athlete information: "${ad.person_description}"
-Rules: write the slogan in the tone, personality and energy of the athlete information, as if written for ${ad.athlete_name || "the athlete"} by name; use the product name (or brand); maximum 9 words; present tense; confident campaign voice; no hashtags, no quotation marks, no emojis, no call to action, no period at the end.
+Rules: ground the slogan in what that specific product actually is — its real name, its benefit, its character — and write it in the tone, personality and energy of the athlete information, as if written for ${ad.athlete_name || "the athlete"} by name; maximum 9 words; present tense; confident campaign voice; no hashtags, no quotation marks, no emojis, no call to action, no period at the end.
 
 Return only the JSON object.`,
     });
@@ -117,7 +122,7 @@ export const paintAd = createServerFn({ method: "POST" })
     const prompt = `Create a high-end beauty advertisement photograph.
 The first reference image is the model: preserve their face, hair, age, build, skin tone and expression exactly as shown. Details about them: ${ad.person_description}
 ${productLine}
-Composition: vertical 4:5 advertising frame, the model from the chest up at a three-quarter angle, holding the product up near the face so it is clearly visible and in focus, with calm negative space in the upper third.
+Composition: vertical ${ad.file_aspect_ratio || "4:5"} advertising frame${ad.file_format ? ` for ${ad.file_format}` : ""}, the model from the chest up at a three-quarter angle, holding the product up near the face so it is clearly visible and in focus, with calm negative space in the upper third.
 Lighting: soft directional studio light with a warm rim light, gentle shadow, neutral gradient backdrop.
 Style: luxury cosmetics campaign photography, shallow depth of field, crisp skin texture and packaging detail, editorial colour grade.
 No text, no headline, no watermark, no extra logos.`;

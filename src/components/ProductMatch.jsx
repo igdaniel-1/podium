@@ -6,7 +6,7 @@ export default function ProductMatch({ ad }) {
 
   return (
     <div className="rounded-[22px] border border-border/80 bg-card p-5">
-      <p className="text-[10px] uppercase tracking-[0.24em] text-muted-foreground">Top-ranked at Sephora</p>
+      <p className="text-[10px] uppercase tracking-[0.24em] text-muted-foreground">Found on the web</p>
 
       <div className="mt-4 flex gap-4">
         <div className="h-20 w-16 shrink-0 overflow-hidden rounded-xl bg-secondary">
@@ -21,7 +21,7 @@ export default function ProductMatch({ ad }) {
         </div>
         <div className="min-w-0">
           <p className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-            {ad.sephora_brand || "Sephora"}
+            {ad.sephora_brand || "Product"}
           </p>
           <h3 className="mt-1 font-display text-[17px] text-foreground">{name}</h3>
           <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 font-label text-[12.5px] text-muted-foreground">
@@ -52,7 +52,7 @@ export default function ProductMatch({ ad }) {
           rel="noreferrer"
           className="mt-4 inline-flex items-center gap-1.5 text-[15px] font-medium text-primary underline decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary"
         >
-          View on Sephora
+          View product page
           <ExternalLink className="h-3 w-3" strokeWidth={2} />
         </a>
       ) : null}

@@ -135,8 +135,11 @@ function AdPage() {
 
           {ad?.person_description ? (
             <div className="rounded-[22px] border border-border/80 bg-card p-5">
-              <p className="text-[10px] uppercase tracking-[0.24em] text-muted-foreground">The person</p>
-              <p className="mt-3 text-[15px] leading-relaxed text-foreground/80">{ad.person_description}</p>
+              <p className="text-[10px] uppercase tracking-[0.24em] text-muted-foreground">The athlete</p>
+              {ad.athlete_name ? (
+                <p className="mt-2 font-display text-[19px] leading-tight text-foreground">{ad.athlete_name}</p>
+              ) : null}
+              <p className="mt-2 text-[15px] leading-relaxed text-foreground/80">{ad.person_description}</p>
             </div>
           ) : null}
 

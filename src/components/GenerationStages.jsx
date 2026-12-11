@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 import { Check, Loader2 } from "lucide-react";
 
 const STEPS = [
-  { key: "search", label: "Finding the top-ranked pick at Sephora" },
+  { key: "search", label: "Searching the web for the product" },
   { key: "slogan", label: "Writing the slogan" },
   { key: "paint", label: "Painting the advertisement" },
 ];

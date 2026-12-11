@@ -2,6 +2,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import PortraitUpload from "@/components/PortraitUpload";
+import FileFormatSelect from "@/components/FileFormatSelect";
 
 function Step({ index, title, children }) {
   return (
@@ -21,6 +22,8 @@ export default function PairingForm({ value, onChange, onSubmit, submitting }) {
     value.athleteName.trim() &&
     value.personDescription.trim() &&
     value.file &&
+    value.fileFormat &&
+    (value.fileFormat !== "other" || value.customRatio.trim()) &&
     !submitting;
 
   return (
@@ -31,17 +34,7 @@ export default function PairingForm({ value, onChange, onSubmit, submitting }) {
       }}
       className="rounded-[26px] border border-border/80 bg-card p-6 shadow-[0_1px_2px_rgba(28,20,12,0.04),0_18px_40px_-28px_rgba(28,20,12,0.28)] sm:p-9"
     >
-      <Step index="01" title="Product">
-        <Input
-          value={value.productName}
-          onChange={(event) => onChange({ productName: event.target.value })}
-          placeholder="Aurora wool throw"
-          maxLength={120}
-          className="h-12 rounded-xl border-input bg-background/60 px-4 text-[15px] placeholder:text-muted-foreground/60 focus-visible:ring-primary/30"
-        />
-      </Step>
-
-      <Step index="02" title="Athlete Name">
+      <Step index="01" title="Athlete Name">
         <Input
           value={value.athleteName}
           onChange={(event) => onChange({ athleteName: event.target.value })}
@@ -51,7 +44,7 @@ export default function PairingForm({ value, onChange, onSubmit, submitting }) {
         />
       </Step>
 
-      <Step index="03" title="Athlete Information">
+      <Step index="02" title="Athlete Information">
         <Textarea
           value={value.personDescription}
           onChange={(event) => onChange({ personDescription: event.target.value })}
@@ -65,6 +58,16 @@ export default function PairingForm({ value, onChange, onSubmit, submitting }) {
         </p>
       </Step>
 
+      <Step index="03" title="Product">
+        <Input
+          value={value.productName}
+          onChange={(event) => onChange({ productName: event.target.value })}
+          placeholder="Aurora wool throw"
+          maxLength={120}
+          className="h-12 rounded-xl border-input bg-background/60 px-4 text-[15px] placeholder:text-muted-foreground/60 focus-visible:ring-primary/30"
+        />
+      </Step>
+
       <Step index="04" title="Portrait">
         <PortraitUpload
           imageUrl={value.imageUrl}
@@ -73,9 +76,18 @@ export default function PairingForm({ value, onChange, onSubmit, submitting }) {
         />
       </Step>
 
+      <Step index="05" title="File Format">
+        <FileFormatSelect
+          value={value.fileFormat}
+          onChange={(fileFormat) => onChange({ fileFormat })}
+          customRatio={value.customRatio}
+          onCustomRatioChange={(customRatio) => onChange({ customRatio })}
+        />
+      </Step>
+
       <div className="mt-2 flex flex-col gap-3 border-t border-border/80 pt-7 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-[15px] leading-relaxed text-muted-foreground">
-          All four parts are needed before a pairing can be saved.
+          All five parts are needed before a pairing can be saved.
         </p>
         <button
           type="submit"

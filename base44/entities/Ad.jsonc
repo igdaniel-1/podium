@@ -19,6 +19,14 @@
       "type": "string",
       "title": "Person photo (private)"
     },
+    "file_format": {
+      "type": "string",
+      "title": "File format"
+    },
+    "file_aspect_ratio": {
+      "type": "string",
+      "title": "File aspect ratio"
+    },
     "sephora_product_name": {
       "type": "string",
       "title": "Sephora product name"

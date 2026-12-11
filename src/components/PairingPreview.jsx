@@ -60,7 +60,7 @@ export default function PairingPreview({ productName, athleteName, personDescrip
       </div>
 
       <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
-        After saving, we find the top-ranked version at Sephora, write the slogan, and paint the ad.
+        After saving, we search the web for that product, write the slogan, and paint the ad.
       </p>
     </div>
   );
