@@ -44,7 +44,7 @@ export default function PairingForm({ value, onChange, onSubmit, submitting }) {
         />
       </Step>
 
-      <Step index="02" title="Athlete Information">
+      <Step index="02" title="Describe the Ad">
         <Textarea
           value={value.personDescription}
           onChange={(event) => onChange({ personDescription: event.target.value })}
