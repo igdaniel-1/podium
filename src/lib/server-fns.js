@@ -55,24 +55,25 @@ export const researchProduct = createServerFn({ method: "POST" })
 
 The client typed this product: "${ad.product_name}"
 
-TASK 1 — Find the top-ranked version at Sephora.
-Search sephora.com for this product and identify the single best-ranked match sold at Sephora in the US: the best-selling and highest-rated / most-reviewed version of that product type. Prefer a match from the same brand when that brand is sold at Sephora; if it is not, choose the closest top-ranked equivalent and say so in match_note.
+TASK 1 — Find this exact product on the web.
+The client typed this product: "${ad.product_name}"
+Search the web for that specific product — the exact brand, product line and variant they named, not a similar or better-selling alternative. Use the brand's own product page or a major retailer listing for it.
 Report:
-- product_name: the exact product name as Sephora lists it
+- product_name: the exact product name as the page lists it
 - brand: the brand name
 - price: the current price, formatted like "$42.00"
 - rating: the star rating as a number, e.g. 4.6
 - review_count: the number of reviews as a plain number
-- product_url: the full sephora.com product page URL
-- image_url: the product image URL from Sephora if you can find one, otherwise an empty string
-- match_note: one sentence (max 25 words) on why this is the top-ranked pick
-- found: true if you found it on Sephora, otherwise false
+- product_url: the full URL of the page you used
+- image_url: the product image URL from that page if you can find one, otherwise an empty string
+- match_note: one sentence (max 25 words) describing the exact product you found and where you found it
+- found: true if you found this specific product, otherwise false
 
 TASK 2 — Write the advertising slogan.
-Write one slogan for a beauty advertisement that pairs that product with this athlete.
+Write one slogan for a beauty advertisement that pairs the product you found in TASK 1 with this athlete.
 Athlete name: "${ad.athlete_name || "the athlete"}"
 Athlete information: "${ad.person_description}"
-Rules: write the slogan in the tone, personality and energy of the athlete information, as if written for ${ad.athlete_name || "the athlete"} by name; use the product name (or brand); maximum 9 words; present tense; confident campaign voice; no hashtags, no quotation marks, no emojis, no call to action, no period at the end.
+Rules: ground the slogan in what that specific product actually is — its real name, its benefit, its character — and write it in the tone, personality and energy of the athlete information, as if written for ${ad.athlete_name || "the athlete"} by name; maximum 9 words; present tense; confident campaign voice; no hashtags, no quotation marks, no emojis, no call to action, no period at the end.
 
 Return only the JSON object.`,
     });

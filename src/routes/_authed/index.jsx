@@ -10,7 +10,7 @@ export const Route = createFileRoute("/_authed/")({
   head: () => ({
     meta: [
       { title: "Compose a pairing — Pairing" },
-      { name: "description", content: "Name a product, describe the person, add their portrait. We find the top pick at Sephora and paint the ad." },
+      { name: "description", content: "Name a product, name the athlete, describe them, add their portrait. We search the web for the product and paint the ad." },
     ],
   }),
   component: ComposePage,
@@ -61,8 +61,8 @@ function ComposePage() {
           <span className="italic text-primary">and the ad between them.</span>
         </h1>
         <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-muted-foreground">
-          Name the product, describe the person, add their portrait. We find the top-ranked version at
-          Sephora, write the slogan, and paint the advertisement.
+          Name the product, name the athlete, describe them, add their portrait. We search the web for that
+          exact product, write the slogan, and paint the advertisement.
         </p>
       </div>
 
