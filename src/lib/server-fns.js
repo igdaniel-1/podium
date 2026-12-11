@@ -290,7 +290,10 @@ export const searchBusinesses = createServerFn({ method: "POST" })
     const schema = await schemaRes.json();
     const properties = schema.properties || {};
     const titleKey = Object.entries(properties).find(([, prop]) => prop.type === "title")?.[0];
-    const columns = Object.keys(properties);
+    const allColumns = Object.keys(properties);
+    const columns = titleKey
+      ? [titleKey, ...allColumns.filter((column) => column !== titleKey)]
+      : allColumns;
     const costField = columns.find((column) => /cost/i.test(column)) || null;
 
     const body = { page_size: data.maxCost === undefined ? 20 : 100 };
