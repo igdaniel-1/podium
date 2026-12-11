@@ -31,17 +31,7 @@ export default function PairingForm({ value, onChange, onSubmit, submitting }) {
       }}
       className="rounded-[26px] border border-border/80 bg-card p-6 shadow-[0_1px_2px_rgba(28,20,12,0.04),0_18px_40px_-28px_rgba(28,20,12,0.28)] sm:p-9"
     >
-      <Step index="01" title="Product">
-        <Input
-          value={value.productName}
-          onChange={(event) => onChange({ productName: event.target.value })}
-          placeholder="Aurora wool throw"
-          maxLength={120}
-          className="h-12 rounded-xl border-input bg-background/60 px-4 text-[15px] placeholder:text-muted-foreground/60 focus-visible:ring-primary/30"
-        />
-      </Step>
-
-      <Step index="02" title="Athlete Name">
+      <Step index="01" title="Athlete Name">
         <Input
           value={value.athleteName}
           onChange={(event) => onChange({ athleteName: event.target.value })}
@@ -51,7 +41,7 @@ export default function PairingForm({ value, onChange, onSubmit, submitting }) {
         />
       </Step>
 
-      <Step index="03" title="Athlete Information">
+      <Step index="02" title="Athlete Information">
         <Textarea
           value={value.personDescription}
           onChange={(event) => onChange({ personDescription: event.target.value })}
@@ -63,6 +53,16 @@ export default function PairingForm({ value, onChange, onSubmit, submitting }) {
         <p className="mt-2 text-right font-mono text-[10px] text-muted-foreground/70">
           {value.personDescription.length}/1200
         </p>
+      </Step>
+
+      <Step index="03" title="Product">
+        <Input
+          value={value.productName}
+          onChange={(event) => onChange({ productName: event.target.value })}
+          placeholder="Aurora wool throw"
+          maxLength={120}
+          className="h-12 rounded-xl border-input bg-background/60 px-4 text-[15px] placeholder:text-muted-foreground/60 focus-visible:ring-primary/30"
+        />
       </Step>
 
       <Step index="04" title="Portrait">
