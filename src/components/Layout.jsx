@@ -10,11 +10,8 @@ export default function Layout({ children }) {
       <header className="sticky top-0 z-30 border-b border-border/70 bg-background/80 backdrop-blur-md">
         <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-5 sm:px-8">
           <div className="flex items-center gap-8">
-            <Link to="/" className="flex flex-col justify-center text-foreground">
+            <Link to="/" className="flex items-center text-foreground">
               <span className="font-display text-[16px] leading-none">Podium</span>
-              <span className="mt-1.5 text-[9px] uppercase tracking-[0.28em] text-muted-foreground">
-                Grit Meets Glam
-              </span>
             </Link>
             <nav className="hidden items-center gap-6 sm:flex">
               <Link

@@ -56,9 +56,9 @@ function ComposePage() {
       <div className="max-w-3xl">
         <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Compose</p>
         <h1 className="mt-5 font-display text-[30px] text-foreground sm:text-[38px] lg:text-[44px]">
-          A product, a person,
+          Grit meets
           <br />
-          <span className="text-primary">and the ad between them.</span>
+          <span className="text-primary">glam.</span>
         </h1>
         <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-muted-foreground">
           Name the product, describe the person, add their portrait. We find the top-ranked version at
