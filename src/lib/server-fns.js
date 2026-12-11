@@ -249,13 +249,17 @@ function parseNotionNumber(prop) {
   if (prop.type === "number") return typeof prop.number === "number" ? prop.number : null;
   const text = formatNotionProperty(prop);
   if (!text) return null;
-  const match = text.replace(/,/g, "").match(/(\d+(?:\.\d+)?)\s*([kKmM])?/);
+  const compact = text.replace(/,/g, "");
+  // Prefer a dollar amount, including a range whose unit trails it ("$10–25K" -> 10000).
+  const match =
+    compact.match(/\$\s*(\d+(?:\.\d+)?)(?:\s*[–—-]\s*\d+(?:\.\d+)?)?\s*([kKmM])?/) ||
+    compact.match(/(\d+(?:\.\d+)?)(?:\s*[–—-]\s*\d+(?:\.\d+)?)?\s*([kKmM])?/);
   if (!match) return null;
   const base = Number(match[1]);
   const unit = (match[2] || "").toLowerCase();
-  if (unit === "k") return base * 1000;
-  if (unit === "m") return base * 1000000;
-  return base;
+  if (unit === "k") return Math.round(base * 1000);
+  if (unit === "m") return Math.round(base * 1000000);
+  return Math.round(base);
 }
 
 export const searchBusinesses = createServerFn({ method: "POST" })
@@ -295,7 +299,10 @@ export const searchBusinesses = createServerFn({ method: "POST" })
     const columns = titleKey
       ? [titleKey, ...allColumns.filter((column) => column !== titleKey)]
       : allColumns;
-    const costField = columns.find((column) => /cost/i.test(column)) || null;
+    const costField =
+      columns.find((column) => /est\.?\s*cost/i.test(column)) ||
+      columns.find((column) => /cost/i.test(column)) ||
+      null;
     const followerField =
       columns.find((column) => /follower/i.test(column)) ||
       columns.find((column) => /audience/i.test(column)) ||
