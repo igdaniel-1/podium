@@ -144,6 +144,7 @@ No text, no headline, no watermark, no extra logos.`;
   });
 
 const NOTION_DATABASE_ID = "43309642-475a-8107-a7cc-dce2eadd5443";
+const NOTION_BUSINESSES_DATABASE_ID = "43309642-475a-8166-9cc7-e53a2f128606";
 
 function formatNotionProperty(prop) {
   if (!prop) return "";
@@ -242,4 +243,58 @@ export const searchAthletes = createServerFn({ method: "POST" })
     });
 
     return { connected: true, results };
+  });
+
+export const searchBusinesses = createServerFn({ method: "POST" })
+  .middleware([requireUser])
+  .validator(z.object({ query: z.string().trim().max(120) }))
+  .handler(async ({ data, context }) => {
+    const connection = await context
+      .getBase44()
+      .asServiceRole.connectors.getConnection("notion")
+      .catch(() => null);
+    if (!connection) return { connected: false, columns: [], rows: [] };
+
+    const headers = {
+      Authorization: `Bearer ${connection.accessToken}`,
+      "Notion-Version": "2025-09-03",
+      "Content-Type": "application/json",
+    };
+
+    const databaseRes = await fetch(`https://api.notion.com/v1/databases/${NOTION_BUSINESSES_DATABASE_ID}`, { headers });
+    if (!databaseRes.ok) throw new Error(`Notion ${databaseRes.status}`);
+    const database = await databaseRes.json();
+    const dataSourceId = database.data_sources?.[0]?.id;
+    if (!dataSourceId) return { connected: true, columns: [], rows: [] };
+
+    const schemaRes = await fetch(`https://api.notion.com/v1/data_sources/${dataSourceId}`, { headers });
+    if (!schemaRes.ok) throw new Error(`Notion ${schemaRes.status}`);
+    const schema = await schemaRes.json();
+    const properties = schema.properties || {};
+    const titleKey = Object.entries(properties).find(([, prop]) => prop.type === "title")?.[0];
+    const columns = Object.keys(properties);
+
+    const body = { page_size: 20 };
+    if (data.query && titleKey) {
+      body.filter = { property: titleKey, title: { contains: data.query } };
+    }
+
+    const rowsRes = await fetch(`https://api.notion.com/v1/data_sources/${dataSourceId}/query`, {
+      method: "POST",
+      headers,
+      body: JSON.stringify(body),
+    });
+    if (!rowsRes.ok) throw new Error(`Notion ${rowsRes.status}`);
+    const rows = await rowsRes.json();
+
+    return {
+      connected: true,
+      columns,
+      rows: (rows.results || []).map((page) => ({
+        id: page.id,
+        values: Object.fromEntries(
+          columns.map((column) => [column, formatNotionProperty(page.properties?.[column])]),
+        ),
+      })),
+    };
   });

@@ -1,0 +1,105 @@
+import { useEffect, useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { Search } from "lucide-react";
+import { searchBusinesses } from "@/lib/server-fns";
+import { Input } from "@/components/ui/input";
+
+export default function BusinessSearch() {
+  const search = useServerFn(searchBusinesses);
+  const [query, setQuery] = useState("");
+  const [columns, setColumns] = useState([]);
+  const [rows, setRows] = useState([]);
+  const [connected, setConnected] = useState(true);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+    const timer = setTimeout(async () => {
+      setLoading(true);
+      setError("");
+      try {
+        const res = await search({ data: { query } });
+        if (!active) return;
+        setConnected(res.connected);
+        setColumns(res.columns);
+        setRows(res.rows);
+      } catch (err) {
+        if (active) setError("The businesses database is unavailable right now.");
+      } finally {
+        if (active) setLoading(false);
+      }
+    }, query ? 350 : 0);
+
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
+  }, [query]);
+
+  return (
+    <div className="mt-9">
+      <div className="relative max-w-xl">
+        <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/60" />
+        <Input
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder="Search businesses"
+          maxLength={120}
+          className="h-11 rounded-xl border-input bg-background/60 pl-10 pr-4 text-[14px] placeholder:text-muted-foreground/60 focus-visible:ring-primary/30"
+        />
+      </div>
+
+      {!connected ? (
+        <p className="mt-6 text-[13px] leading-relaxed text-muted-foreground">
+          The businesses database isn't connected yet.
+        </p>
+      ) : error ? (
+        <p className="mt-6 text-[13px] leading-relaxed text-destructive">{error}</p>
+      ) : loading && rows.length === 0 ? (
+        <p className="mt-6 text-[13px] text-muted-foreground">Searching…</p>
+      ) : rows.length === 0 ? (
+        <p className="mt-6 text-[13px] text-muted-foreground">No businesses match that search.</p>
+      ) : (
+        <div className="mt-6 overflow-x-auto rounded-[22px] border border-border/80 bg-card shadow-[0_1px_2px_rgba(28,20,12,0.04),0_18px_40px_-28px_rgba(28,20,12,0.28)]">
+          <table className="w-full min-w-[1000px] border-collapse text-left">
+            <thead>
+              <tr className="border-b border-border/80 bg-secondary/40">
+                {columns.map((column) => (
+                  <th
+                    key={column}
+                    className="whitespace-nowrap px-4 py-3 text-[10px] uppercase tracking-[0.18em] text-muted-foreground"
+                  >
+                    {column}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row) => (
+                <tr key={row.id} className="border-b border-border/60 align-top last:border-0">
+                  {columns.map((column) => (
+                    <td
+                      key={column}
+                      className="max-w-[280px] px-4 py-3 text-[13px] leading-relaxed text-foreground/90"
+                    >
+                      {row.values[column] ? (
+                        <span className="line-clamp-3">{row.values[column]}</span>
+                      ) : (
+                        <span className="text-muted-foreground/50">—</span>
+                      )}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {loading && rows.length > 0 ? (
+        <p className="mt-3 text-[11px] uppercase tracking-[0.2em] text-muted-foreground">Searching…</p>
+      ) : null}
+    </div>
+  );
+}

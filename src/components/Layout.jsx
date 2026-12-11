@@ -22,6 +22,13 @@ export default function Layout({ children }) {
                 Compose
               </Link>
               <Link
+                to="/businesses"
+                className="text-[12px] uppercase tracking-[0.18em] text-muted-foreground transition-colors hover:text-foreground"
+                activeProps={{ className: "text-foreground" }}
+              >
+                Businesses
+              </Link>
+              <Link
                 to="/ads"
                 className="text-[12px] uppercase tracking-[0.18em] text-muted-foreground transition-colors hover:text-foreground"
                 activeProps={{ className: "text-foreground" }}
