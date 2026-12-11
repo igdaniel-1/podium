@@ -28,18 +28,40 @@ export default function BusinessSearch() {
       ? Math.trunc(parsedFollowers)
       : undefined;
   const [refreshKey, setRefreshKey] = useState(0);
+  const [isSample, setIsSample] = useState(false);
   const hasCriteria =
     Boolean(trimmedQuery) || maxCost !== undefined || minFollowers !== undefined;
 
   useEffect(() => {
     if (!hasCriteria) {
-      setRows([]);
-      setColumns([]);
+      let active = true;
+      setLoading(true);
       setError("");
-      setLoading(false);
-      return;
+      (async () => {
+        try {
+          const res = await search({ data: { query: "" } });
+          if (!active) return;
+          setConnected(res.connected);
+          setColumns(res.columns);
+          setCostField(res.costField || null);
+          setFollowerField(res.followerField || null);
+          setRows(res.rows.slice(0, 2));
+          setIsSample(true);
+        } catch (err) {
+          if (!active) return;
+          setRows([]);
+          setColumns([]);
+          setIsSample(false);
+        } finally {
+          if (active) setLoading(false);
+        }
+      })();
+      return () => {
+        active = false;
+      };
     }
 
+    setIsSample(false);
     let active = true;
     const timer = setTimeout(async () => {
       setLoading(true);
@@ -139,7 +161,13 @@ export default function BusinessSearch() {
         </p>
       ) : null}
 
-      {!hasCriteria ? (
+      {isSample && rows.length > 0 ? (
+        <p className="mt-6 text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+          Two athletes from the table
+        </p>
+      ) : null}
+
+      {!hasCriteria && !isSample ? (
         <p className="mt-6 text-[13px] leading-relaxed text-muted-foreground">
           Type a name or set a cost or follower filter to search the athletes table.
         </p>
@@ -152,9 +180,11 @@ export default function BusinessSearch() {
       ) : loading && rows.length === 0 ? (
         <p className="mt-6 text-[13px] text-muted-foreground">Searching…</p>
       ) : rows.length === 0 ? (
-        <p className="mt-6 text-[13px] text-muted-foreground">No athletes match that search.</p>
+        <p className="mt-6 text-[13px] text-muted-foreground">
+          {isSample ? "The athletes table has no records yet." : "No athletes match that search."}
+        </p>
       ) : (
-        <div className="mt-6 overflow-x-auto rounded-[22px] border border-border/80 bg-card shadow-[0_1px_2px_rgba(28,20,12,0.04),0_18px_40px_-28px_rgba(28,20,12,0.28)]">
+        <div className="mt-3 overflow-x-auto rounded-[22px] border border-border/80 bg-card shadow-[0_1px_2px_rgba(28,20,12,0.04),0_18px_40px_-28px_rgba(28,20,12,0.28)]">
           <table className="w-full min-w-[1000px] border-collapse text-left">
             <thead>
               <tr className="border-b border-border/80 bg-secondary/40">
