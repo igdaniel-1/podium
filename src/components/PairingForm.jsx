@@ -94,7 +94,7 @@ export default function PairingForm({ value, onChange, onSubmit, submitting }) {
           disabled={!canSubmit}
           className="inline-flex h-11 items-center justify-center rounded-full bg-foreground px-7 font-label text-[15px] font-medium tracking-wide text-background transition-all hover:bg-primary disabled:cursor-not-allowed disabled:bg-foreground/20 disabled:text-foreground/40"
         >
-          {submitting ? "Saving…" : "Save pairing"}
+          {submitting ? "Saving…" : "Go"}
         </button>
       </div>
     </form>
