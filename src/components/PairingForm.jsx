@@ -46,7 +46,7 @@ export default function PairingForm({ value, onChange, onSubmit, submitting }) {
         <Textarea
           value={value.personDescription}
           onChange={(event) => onChange({ personDescription: event.target.value })}
-          placeholder="Late forties, short silver hair, a worn navy chore coat, standing in a sunlit kitchen with a mug in one hand."
+          placeholder="Wearing Blush while she shoots a Three-Pointer"
           rows={5}
           maxLength={1200}
           className="resize-none rounded-xl border-input bg-background/60 px-4 py-3.5 text-[15px] leading-relaxed placeholder:text-muted-foreground/60 focus-visible:ring-primary/30"
