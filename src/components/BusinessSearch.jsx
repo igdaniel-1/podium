@@ -14,11 +14,18 @@ export default function BusinessSearch() {
   const [error, setError] = useState("");
   const [costInput, setCostInput] = useState("");
   const [costField, setCostField] = useState(null);
+  const [followerInput, setFollowerInput] = useState("");
+  const [followerField, setFollowerField] = useState(null);
   const trimmedQuery = query.trim();
   const parsedCost = Number(costInput.trim());
   const maxCost =
     costInput.trim() !== "" && Number.isFinite(parsedCost) && parsedCost >= 0
       ? Math.trunc(parsedCost)
+      : undefined;
+  const parsedFollowers = Number(followerInput.trim());
+  const minFollowers =
+    followerInput.trim() !== "" && Number.isFinite(parsedFollowers) && parsedFollowers >= 0
+      ? Math.trunc(parsedFollowers)
       : undefined;
 
   useEffect(() => {
@@ -35,11 +42,12 @@ export default function BusinessSearch() {
       setLoading(true);
       setError("");
       try {
-        const res = await search({ data: { query: trimmedQuery, maxCost } });
+        const res = await search({ data: { query: trimmedQuery, maxCost, minFollowers } });
         if (!active) return;
         setConnected(res.connected);
         setColumns(res.columns);
         setCostField(res.costField || null);
+        setFollowerField(res.followerField || null);
         setRows(res.rows);
       } catch (err) {
         if (active) setError("The athletes database is unavailable right now.");
@@ -52,7 +60,7 @@ export default function BusinessSearch() {
       active = false;
       clearTimeout(timer);
     };
-  }, [trimmedQuery, maxCost]);
+  }, [trimmedQuery, maxCost, minFollowers]);
 
   return (
     <div className="mt-9">
@@ -86,11 +94,36 @@ export default function BusinessSearch() {
             className="h-11 rounded-xl border-input bg-background/60 px-4 text-[14px] placeholder:text-muted-foreground/60 focus-visible:ring-primary/30"
           />
         </div>
+        <div className="w-full sm:w-[200px]">
+          <label
+            htmlFor="follower-count"
+            className="mb-1.5 block text-[10px] uppercase tracking-[0.2em] text-muted-foreground"
+          >
+            Follower Count
+          </label>
+          <Input
+            id="follower-count"
+            type="number"
+            inputMode="numeric"
+            min={0}
+            step={1}
+            value={followerInput}
+            onChange={(event) => setFollowerInput(event.target.value.replace(/[^\d]/g, ""))}
+            placeholder="Min followers"
+            className="h-11 rounded-xl border-input bg-background/60 px-4 text-[14px] placeholder:text-muted-foreground/60 focus-visible:ring-primary/30"
+          />
+        </div>
       </div>
 
       {maxCost !== undefined && costField === null ? (
         <p className="mt-3 text-[12px] leading-relaxed text-muted-foreground">
           This table has no Est. Cost field yet, so the cost filter has nothing to compare against.
+        </p>
+      ) : null}
+
+      {minFollowers !== undefined && followerField === null ? (
+        <p className="mt-3 text-[12px] leading-relaxed text-muted-foreground">
+          This table has no follower count field yet, so the follower filter has nothing to compare against.
         </p>
       ) : null}
 

@@ -244,7 +244,7 @@ export const searchAthletes = createServerFn({ method: "POST" })
     return { connected: true, results };
   });
 
-function parseNotionCost(prop) {
+function parseNotionNumber(prop) {
   if (!prop) return null;
   if (prop.type === "number") return typeof prop.number === "number" ? prop.number : null;
   const text = formatNotionProperty(prop);
@@ -264,6 +264,7 @@ export const searchBusinesses = createServerFn({ method: "POST" })
     z.object({
       query: z.string().trim().max(120),
       maxCost: z.number().int().min(0).max(100000000).optional(),
+      minFollowers: z.number().int().min(0).max(1000000000).optional(),
     }),
   )
   .handler(async ({ data, context }) => {
@@ -295,8 +296,14 @@ export const searchBusinesses = createServerFn({ method: "POST" })
       ? [titleKey, ...allColumns.filter((column) => column !== titleKey)]
       : allColumns;
     const costField = columns.find((column) => /cost/i.test(column)) || null;
+    const followerField =
+      columns.find((column) => /follower/i.test(column)) ||
+      columns.find((column) => /audience/i.test(column)) ||
+      null;
 
-    const body = { page_size: data.maxCost === undefined ? 20 : 100 };
+    const body = {
+      page_size: data.maxCost === undefined && data.minFollowers === undefined ? 20 : 100,
+    };
     if (data.query && titleKey) {
       body.filter = { property: titleKey, title: { contains: data.query } };
     }
@@ -314,18 +321,22 @@ export const searchBusinesses = createServerFn({ method: "POST" })
       values: Object.fromEntries(
         columns.map((column) => [column, formatNotionProperty(page.properties?.[column])]),
       ),
-      cost: costField ? parseNotionCost(page.properties?.[costField]) : null,
+      cost: costField ? parseNotionNumber(page.properties?.[costField]) : null,
+      followers: followerField ? parseNotionNumber(page.properties?.[followerField]) : null,
     }));
 
-    const filtered =
-      data.maxCost === undefined
-        ? mapped
-        : mapped.filter((row) => row.cost !== null && row.cost <= data.maxCost);
+    const filtered = mapped.filter((row) => {
+      if (data.maxCost !== undefined && (row.cost === null || row.cost > data.maxCost)) return false;
+      if (data.minFollowers !== undefined && (row.followers === null || row.followers < data.minFollowers))
+        return false;
+      return true;
+    });
 
     return {
       connected: true,
       columns,
       costField,
-      rows: filtered.slice(0, 20).map(({ cost, ...row }) => row),
+      followerField,
+      rows: filtered.slice(0, 20).map(({ cost, followers, ...row }) => row),
     };
   });
