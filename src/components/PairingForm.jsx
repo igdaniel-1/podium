@@ -36,13 +36,6 @@ export default function PairingForm({ value, onChange, onSubmit, submitting }) {
       className="rounded-[26px] border border-border/80 bg-card p-6 shadow-[0_1px_2px_rgba(28,20,12,0.04),0_18px_40px_-28px_rgba(28,20,12,0.28)] sm:p-9"
     >
       <Step index="01" title="Athlete Name">
-        <Input
-          value={value.athleteName}
-          onChange={(event) => onChange({ athleteName: event.target.value })}
-          placeholder="Jordan Ellis"
-          maxLength={120}
-          className="h-12 rounded-xl border-input bg-background/60 px-4 text-[15px] placeholder:text-muted-foreground/60 focus-visible:ring-primary/30"
-        />
         <AthleteSearch
           selected={value.athleteName}
           onSelect={(athleteName) => onChange({ athleteName })}

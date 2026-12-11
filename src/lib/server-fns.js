@@ -249,13 +249,19 @@ function parseNotionNumber(prop) {
   if (prop.type === "number") return typeof prop.number === "number" ? prop.number : null;
   const text = formatNotionProperty(prop);
   if (!text) return null;
-  const match = text.replace(/,/g, "").match(/(\d+(?:\.\d+)?)\s*([kKmM])?/);
+  const compact = text.replace(/,/g, "");
+  // Prefer a dollar amount; a trailing unit may belong to a range ("$10–25K" -> 10000).
+  const match =
+    compact.match(/\$\s*(\d+(?:\.\d+)?)(?:\s*[–—-]\s*(\d+(?:\.\d+)?))?\s*([kKmM])?/) ||
+    compact.match(/(\d+(?:\.\d+)?)(?:\s*[–—-]\s*(\d+(?:\.\d+)?))?\s*([kKmM])?/);
   if (!match) return null;
   const base = Number(match[1]);
-  const unit = (match[2] || "").toLowerCase();
-  if (unit === "k") return base * 1000;
-  if (unit === "m") return base * 1000000;
-  return base;
+  const rangeEnd = match[2] === undefined ? null : Number(match[2]);
+  const unit = (match[3] || "").toLowerCase();
+  // "$10–25K": the unit applies to both ends. "$500–2K": only the last one carries it.
+  const sharesUnit = rangeEnd === null || base <= rangeEnd;
+  const multiplier = !sharesUnit ? 1 : unit === "k" ? 1000 : unit === "m" ? 1000000 : 1;
+  return Math.round(base * multiplier);
 }
 
 export const searchBusinesses = createServerFn({ method: "POST" })
@@ -295,7 +301,10 @@ export const searchBusinesses = createServerFn({ method: "POST" })
     const columns = titleKey
       ? [titleKey, ...allColumns.filter((column) => column !== titleKey)]
       : allColumns;
-    const costField = columns.find((column) => /cost/i.test(column)) || null;
+    const costField =
+      columns.find((column) => /est\.?\s*cost/i.test(column)) ||
+      columns.find((column) => /cost/i.test(column)) ||
+      null;
     const followerField =
       columns.find((column) => /follower/i.test(column)) ||
       columns.find((column) => /audience/i.test(column)) ||
@@ -325,6 +334,7 @@ export const searchBusinesses = createServerFn({ method: "POST" })
       followers: followerField ? parseNotionNumber(page.properties?.[followerField]) : null,
     }));
 
+    // Both filters apply together: cost at or below maxCost AND followers at or above minFollowers.
     const filtered = mapped.filter((row) => {
       if (data.maxCost !== undefined && (row.cost === null || row.cost > data.maxCost)) return false;
       if (data.minFollowers !== undefined && (row.followers === null || row.followers < data.minFollowers))
