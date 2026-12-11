@@ -60,7 +60,7 @@ export default function PairingForm({ value, onChange, onSubmit, submitting }) {
         <Input
           value={value.productName}
           onChange={(event) => onChange({ productName: event.target.value })}
-          placeholder="Aurora wool throw"
+          placeholder="Blush, Brows, Bronzer..."
           maxLength={120}
           className="h-12 rounded-xl border-input bg-background/60 px-4 text-[15px] placeholder:text-muted-foreground/60 focus-visible:ring-primary/30"
         />
