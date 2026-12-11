@@ -2,15 +2,6 @@ import { Link } from "@tanstack/react-router";
 import { LogOut } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
 
-function Mark() {
-  return (
-    <svg viewBox="0 0 28 28" aria-hidden="true" className="h-[26px] w-[26px]">
-      <circle cx="11" cy="14" r="8" fill="none" stroke="currentColor" strokeWidth="1.4" />
-      <circle cx="18" cy="14" r="8" fill="hsl(var(--primary))" fillOpacity="0.85" />
-    </svg>
-  );
-}
-
 export default function Layout({ children }) {
   const { logout } = useAuth();
 
@@ -19,9 +10,11 @@ export default function Layout({ children }) {
       <header className="sticky top-0 z-30 border-b border-border/70 bg-background/80 backdrop-blur-md">
         <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-5 sm:px-8">
           <div className="flex items-center gap-8">
-            <Link to="/" className="flex items-center gap-2.5 text-foreground">
-              <Mark />
-              <span className="text-[13px] font-medium uppercase tracking-[0.34em]">Pairing</span>
+            <Link to="/" className="flex flex-col justify-center text-foreground">
+              <span className="font-display text-[16px] leading-none">Podium</span>
+              <span className="mt-1.5 text-[9px] uppercase tracking-[0.28em] text-muted-foreground">
+                Grit Meets Glam
+              </span>
             </Link>
             <nav className="hidden items-center gap-6 sm:flex">
               <Link
