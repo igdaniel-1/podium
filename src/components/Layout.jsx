@@ -13,6 +13,22 @@ export default function Layout({ children }) {
             <Link to="/" className="flex items-center text-foreground">
               <span className="font-display text-[16px] leading-none">Podium</span>
             </Link>
+            <nav className="hidden items-center gap-6 sm:flex">
+              <Link
+                to="/"
+                className="text-[12px] uppercase tracking-[0.18em] text-muted-foreground transition-colors hover:text-foreground"
+                activeProps={{ className: "text-foreground" }}
+              >
+                Compose
+              </Link>
+              <Link
+                to="/ads"
+                className="text-[12px] uppercase tracking-[0.18em] text-muted-foreground transition-colors hover:text-foreground"
+                activeProps={{ className: "text-foreground" }}
+              >
+                Archive
+              </Link>
+            </nav>
           </div>
           <button
             type="button"
