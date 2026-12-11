@@ -42,7 +42,7 @@ export default function BusinessSearch() {
         setCostField(res.costField || null);
         setRows(res.rows);
       } catch (err) {
-        if (active) setError("The businesses database is unavailable right now.");
+        if (active) setError("The athletes database is unavailable right now.");
       } finally {
         if (active) setLoading(false);
       }
@@ -62,7 +62,7 @@ export default function BusinessSearch() {
           <Input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search businesses"
+            placeholder="Search athletes"
             maxLength={120}
             className="h-11 rounded-xl border-input bg-background/60 pl-10 pr-4 text-[14px] placeholder:text-muted-foreground/60 focus-visible:ring-primary/30"
           />
@@ -96,18 +96,18 @@ export default function BusinessSearch() {
 
       {!trimmedQuery ? (
         <p className="mt-6 text-[13px] leading-relaxed text-muted-foreground">
-          Start typing to search the businesses table.
+          Start typing to search the athletes table.
         </p>
       ) : !connected ? (
         <p className="mt-6 text-[13px] leading-relaxed text-muted-foreground">
-          The businesses database isn't connected yet.
+          The athletes database isn't connected yet.
         </p>
       ) : error ? (
         <p className="mt-6 text-[13px] leading-relaxed text-destructive">{error}</p>
       ) : loading && rows.length === 0 ? (
         <p className="mt-6 text-[13px] text-muted-foreground">Searching…</p>
       ) : rows.length === 0 ? (
-        <p className="mt-6 text-[13px] text-muted-foreground">No businesses match that search.</p>
+        <p className="mt-6 text-[13px] text-muted-foreground">No athletes match that search.</p>
       ) : (
         <div className="mt-6 overflow-x-auto rounded-[22px] border border-border/80 bg-card shadow-[0_1px_2px_rgba(28,20,12,0.04),0_18px_40px_-28px_rgba(28,20,12,0.28)]">
           <table className="w-full min-w-[1000px] border-collapse text-left">

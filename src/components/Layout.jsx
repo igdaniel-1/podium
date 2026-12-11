@@ -26,7 +26,7 @@ export default function Layout({ children }) {
                 className="text-[12px] uppercase tracking-[0.18em] text-muted-foreground transition-colors hover:text-foreground"
                 activeProps={{ className: "text-foreground" }}
               >
-                Businesses
+                Athletes
               </Link>
               <Link
                 to="/ads"

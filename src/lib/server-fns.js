@@ -144,7 +144,6 @@ No text, no headline, no watermark, no extra logos.`;
   });
 
 const NOTION_DATABASE_ID = "43309642-475a-8107-a7cc-dce2eadd5443";
-const NOTION_BUSINESSES_DATABASE_ID = "43309642-475a-8166-9cc7-e53a2f128606";
 
 function formatNotionProperty(prop) {
   if (!prop) return "";
@@ -280,7 +279,7 @@ export const searchBusinesses = createServerFn({ method: "POST" })
       "Content-Type": "application/json",
     };
 
-    const databaseRes = await fetch(`https://api.notion.com/v1/databases/${NOTION_BUSINESSES_DATABASE_ID}`, { headers });
+    const databaseRes = await fetch(`https://api.notion.com/v1/databases/${NOTION_DATABASE_ID}`, { headers });
     if (!databaseRes.ok) throw new Error(`Notion ${databaseRes.status}`);
     const database = await databaseRes.json();
     const dataSourceId = database.data_sources?.[0]?.id;
