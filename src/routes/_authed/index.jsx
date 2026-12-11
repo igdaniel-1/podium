@@ -61,6 +61,9 @@ function ComposePage() {
 
   return (
     <main className="mx-auto w-full max-w-6xl px-5 pb-24 pt-12 sm:px-8 lg:pt-16">
+      <h1 className="mb-10 border-b border-border/80 pb-6 font-display text-[30px] leading-none sm:text-[38px]">
+        Grit Meets Glam
+      </h1>
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
         <div>
           <PairingForm
