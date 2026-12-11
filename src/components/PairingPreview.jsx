@@ -1,4 +1,8 @@
 import { cn } from "@/lib/utils";
+import { Image } from "@/components/ui/image";
+
+const SAMPLE_IMAGE =
+  "https://base44.app/api/apps/6b1c3755398021622c884f97/files/mp/public/6b1c3755398021622c884f97/e1c39f6f171202a4034aa11b514be450_chalk-hands.png";
 
 export default function PairingPreview({ productName, athleteName, personDescription, imageUrl }) {
   const isBlank = !productName && !personDescription && !imageUrl;
@@ -17,10 +21,12 @@ export default function PairingPreview({ productName, athleteName, personDescrip
           {imageUrl ? (
             <img src={imageUrl} alt="The person" className="h-full w-full object-cover" />
           ) : (
-            <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-[hsl(40_20%_70%)]">
-              <div className="h-14 w-14 rounded-full border border-dashed border-[hsl(40_20%_70%)]/40" />
-              <span className="text-[10px] uppercase tracking-[0.2em]">Portrait</span>
-            </div>
+            <Image
+              src={SAMPLE_IMAGE}
+              alt="Chalked hands over a chalk bowl"
+              className="h-full w-full object-cover"
+              fittingType="fill"
+            />
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-[hsl(28_14%_10%)] via-transparent to-transparent" />
         </div>
