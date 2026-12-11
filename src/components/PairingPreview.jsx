@@ -32,7 +32,6 @@ export default function PairingPreview({ productName, athleteName, personDescrip
         </div>
 
         <div className="px-6 pb-7 pt-5 sm:px-7">
-          <p className="text-[10px] uppercase tracking-[0.24em] text-[hsl(40_20%_70%)]">Product</p>
           <h2
             className={cn(
               "mt-2 font-display text-[26px] sm:text-[30px]",
@@ -44,10 +43,9 @@ export default function PairingPreview({ productName, athleteName, personDescrip
 
           <div className="mt-5 h-px w-full bg-[hsl(40_20%_70%)]/15" />
 
-          <p className="mt-5 text-[10px] uppercase tracking-[0.24em] text-[hsl(40_20%_70%)]">Athlete</p>
           <p
             className={cn(
-              "mt-1 font-display text-[19px]",
+              "mt-5 font-display text-[19px]",
               athleteName ? "text-[hsl(40_33%_96%)]" : "text-[hsl(40_20%_70%)]/50",
             )}
           >
