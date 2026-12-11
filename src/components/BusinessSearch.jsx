@@ -10,16 +10,25 @@ export default function BusinessSearch() {
   const [columns, setColumns] = useState([]);
   const [rows, setRows] = useState([]);
   const [connected, setConnected] = useState(true);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const trimmedQuery = query.trim();
 
   useEffect(() => {
+    if (!trimmedQuery) {
+      setRows([]);
+      setColumns([]);
+      setError("");
+      setLoading(false);
+      return;
+    }
+
     let active = true;
     const timer = setTimeout(async () => {
       setLoading(true);
       setError("");
       try {
-        const res = await search({ data: { query } });
+        const res = await search({ data: { query: trimmedQuery } });
         if (!active) return;
         setConnected(res.connected);
         setColumns(res.columns);
@@ -29,13 +38,13 @@ export default function BusinessSearch() {
       } finally {
         if (active) setLoading(false);
       }
-    }, query ? 350 : 0);
+    }, 350);
 
     return () => {
       active = false;
       clearTimeout(timer);
     };
-  }, [query]);
+  }, [trimmedQuery]);
 
   return (
     <div className="mt-9">
@@ -50,7 +59,11 @@ export default function BusinessSearch() {
         />
       </div>
 
-      {!connected ? (
+      {!trimmedQuery ? (
+        <p className="mt-6 text-[13px] leading-relaxed text-muted-foreground">
+          Start typing to search the businesses table.
+        </p>
+      ) : !connected ? (
         <p className="mt-6 text-[13px] leading-relaxed text-muted-foreground">
           The businesses database isn't connected yet.
         </p>
