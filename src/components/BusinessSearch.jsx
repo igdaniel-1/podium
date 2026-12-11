@@ -27,9 +27,12 @@ export default function BusinessSearch() {
     followerInput.trim() !== "" && Number.isFinite(parsedFollowers) && parsedFollowers >= 0
       ? Math.trunc(parsedFollowers)
       : undefined;
+  const [refreshKey, setRefreshKey] = useState(0);
+  const hasCriteria =
+    Boolean(trimmedQuery) || maxCost !== undefined || minFollowers !== undefined;
 
   useEffect(() => {
-    if (!trimmedQuery) {
+    if (!hasCriteria) {
       setRows([]);
       setColumns([]);
       setError("");
@@ -60,7 +63,7 @@ export default function BusinessSearch() {
       active = false;
       clearTimeout(timer);
     };
-  }, [trimmedQuery, maxCost, minFollowers]);
+  }, [trimmedQuery, maxCost, minFollowers, refreshKey]);
 
   return (
     <div className="mt-9">
@@ -113,6 +116,15 @@ export default function BusinessSearch() {
             className="h-11 rounded-xl border-input bg-background/60 px-4 text-[14px] placeholder:text-muted-foreground/60 focus-visible:ring-primary/30"
           />
         </div>
+        <button
+          type="button"
+          onClick={() => setRefreshKey((key) => key + 1)}
+          disabled={!hasCriteria || loading}
+          className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-foreground px-6 font-label text-[14px] font-medium tracking-wide text-background transition-all hover:bg-primary disabled:cursor-not-allowed disabled:bg-foreground/20 disabled:text-foreground/40"
+        >
+          <Search className="h-4 w-4" />
+          Search
+        </button>
       </div>
 
       {maxCost !== undefined && costField === null ? (
@@ -127,9 +139,9 @@ export default function BusinessSearch() {
         </p>
       ) : null}
 
-      {!trimmedQuery ? (
+      {!hasCriteria ? (
         <p className="mt-6 text-[13px] leading-relaxed text-muted-foreground">
-          Start typing to search the athletes table.
+          Type a name or set a cost or follower filter to search the athletes table.
         </p>
       ) : !connected ? (
         <p className="mt-6 text-[13px] leading-relaxed text-muted-foreground">
