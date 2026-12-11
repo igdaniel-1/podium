@@ -6,7 +6,7 @@
 
 @layer base {
   :root {
-    --background: 40 33% 97%;
+    --background: 212 17% 66%;
     --foreground: 28 12% 9%;
     --card: 0 0% 100%;
     --card-foreground: 28 12% 9%;
@@ -17,7 +17,7 @@
     --secondary: 36 24% 92%;
     --secondary-foreground: 28 12% 12%;
     --muted: 36 22% 93%;
-    --muted-foreground: 28 8% 44%;
+    --muted-foreground: 28 10% 30%;
     --accent: 34 30% 90%;
     --accent-foreground: 28 12% 12%;
     --destructive: 0 62% 45%;
@@ -25,6 +25,7 @@
     --border: 34 18% 88%;
     --input: 34 18% 84%;
     --ring: 14 54% 40%;
+    --link: 19 85% 61%;
     --chart-1: 14 54% 40%;
     --chart-2: 173 40% 34%;
     --chart-3: 197 30% 26%;
@@ -68,6 +69,7 @@
     --border: 28 10% 20%;
     --input: 28 10% 22%;
     --ring: 14 54% 50%;
+    --link: 19 85% 66%;
   }
 }
 
@@ -95,6 +97,11 @@
   /* Every button is a control, so it speaks in mono too. */
   button {
     font-family: var(--font-label);
+  }
+
+  /* Text links carry the accent. */
+  a {
+    color: hsl(var(--link));
   }
 
   html {

@@ -34,7 +34,7 @@ export default function PortraitUpload({ imageUrl, onFile, onClear }) {
           <button
             type="button"
             onClick={() => inputRef.current?.click()}
-            className="text-[15px] font-medium text-primary underline decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary"
+            className="text-[15px] font-medium text-link underline decoration-link/40 underline-offset-4 transition-colors hover:decoration-link"
           >
             {imageUrl ? "Replace photo" : "Choose a file"}
           </button>
