@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { ArrowLeft, RefreshCw, Trash2 } from "lucide-react";
+import { ArrowLeft, Download, RefreshCw, Trash2 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { paintAd, researchProduct } from "@/lib/server-fns";
 import AdCanvas from "@/components/AdCanvas";
@@ -153,6 +153,16 @@ function AdPage() {
                 <RefreshCw className="h-3.5 w-3.5" strokeWidth={1.8} />
                 Regenerate image
               </button>
+              <a
+                href={ad.ad_image_url}
+                download={`${ad.athlete_name || "podium"}-pairing.jpg`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex h-10 items-center gap-2 rounded-full border border-border px-5 text-[15px] font-medium text-foreground transition-colors hover:border-primary/40 hover:text-primary"
+              >
+                <Download className="h-3.5 w-3.5" strokeWidth={1.8} />
+                Download Image
+              </a>
               <Link
                 to="/"
                 className="inline-flex h-10 items-center rounded-full bg-foreground px-5 text-[15px] font-medium text-background transition-colors hover:bg-primary"

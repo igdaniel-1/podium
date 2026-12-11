@@ -1,4 +1,3 @@
-import { Download } from "lucide-react";
 import { Image } from "@/components/ui/image";
 
 export default function AdCanvas({ ad }) {
@@ -23,15 +22,6 @@ export default function AdCanvas({ ad }) {
         <p className="truncate text-[11px] uppercase tracking-[0.2em] text-white/50">
           {ad.sephora_product_name || ad.product_name}
         </p>
-        <a
-          href={ad.ad_image_url}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/20 px-3.5 py-1.5 text-[11px] uppercase tracking-[0.14em] text-white/80 transition-colors hover:border-white/50 hover:text-white"
-        >
-          <Download className="h-3 w-3" strokeWidth={2} />
-          Open
-        </a>
       </div>
     </div>
   );
