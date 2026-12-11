@@ -1,0 +1,120 @@
+{
+  "name": "Ad",
+  "title": "Ad",
+  "type": "object",
+  "properties": {
+    "product_name": {
+      "type": "string",
+      "title": "Product name entered"
+    },
+    "person_description": {
+      "type": "string",
+      "title": "Person description"
+    },
+    "person_image_uri": {
+      "type": "string",
+      "title": "Person photo (private)"
+    },
+    "sephora_product_name": {
+      "type": "string",
+      "title": "Sephora product name"
+    },
+    "sephora_brand": {
+      "type": "string",
+      "title": "Sephora brand"
+    },
+    "sephora_price": {
+      "type": "string",
+      "title": "Sephora price"
+    },
+    "sephora_rating": {
+      "type": "number",
+      "title": "Sephora rating"
+    },
+    "sephora_review_count": {
+      "type": "number",
+      "title": "Sephora review count"
+    },
+    "sephora_url": {
+      "type": "string",
+      "title": "Sephora product URL"
+    },
+    "sephora_image_url": {
+      "type": "string",
+      "title": "Sephora product image URL"
+    },
+    "sephora_match_note": {
+      "type": "string",
+      "title": "Why this is the top pick"
+    },
+    "slogan": {
+      "type": "string",
+      "title": "Slogan"
+    },
+    "ad_image_url": {
+      "type": "string",
+      "title": "Generated ad image"
+    },
+    "status": {
+      "type": "string",
+      "title": "Status",
+      "enum": [
+        "draft",
+        "researched",
+        "ready"
+      ],
+      "enumColors": [
+        "gray",
+        "yellow",
+        "green"
+      ],
+      "default": "draft"
+    }
+  },
+  "required": [
+    "product_name",
+    "person_description",
+    "person_image_uri"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
