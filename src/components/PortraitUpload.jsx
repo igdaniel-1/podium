@@ -26,15 +26,15 @@ export default function PortraitUpload({ imageUrl, onFile, onClear }) {
       </button>
 
       <div className="pt-1">
-        <p className="text-[13px] font-medium text-foreground">Portrait of the person</p>
-        <p className="mt-1 max-w-[15rem] text-xs leading-relaxed text-muted-foreground">
+        <p className="text-[15px] font-medium text-foreground">Portrait of the person</p>
+        <p className="mt-1 max-w-[15rem] text-[15px] leading-relaxed text-muted-foreground">
           A clear, well-lit photo. JPG or PNG, up to 10&nbsp;MB.
         </p>
         <div className="mt-3 flex items-center gap-4">
           <button
             type="button"
             onClick={() => inputRef.current?.click()}
-            className="text-[13px] font-medium text-primary underline decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary"
+            className="text-[15px] font-medium text-link underline decoration-link/40 underline-offset-4 transition-colors hover:decoration-link"
           >
             {imageUrl ? "Replace photo" : "Choose a file"}
           </button>
@@ -42,7 +42,7 @@ export default function PortraitUpload({ imageUrl, onFile, onClear }) {
             <button
               type="button"
               onClick={onClear}
-              className="text-[13px] text-muted-foreground transition-colors hover:text-foreground"
+              className="text-[15px] text-muted-foreground transition-colors hover:text-foreground"
             >
               Remove
             </button>

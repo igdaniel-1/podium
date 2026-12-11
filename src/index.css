@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Unbounded:wght@300&family=IBM+Plex+Mono:wght@300;400;500&display=swap");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -23,16 +25,20 @@
     --border: 34 18% 88%;
     --input: 34 18% 84%;
     --ring: 14 54% 40%;
+    --link: 19 85% 61%;
     --chart-1: 14 54% 40%;
     --chart-2: 173 40% 34%;
     --chart-3: 197 30% 26%;
     --chart-4: 43 60% 62%;
     --chart-5: 27 70% 62%;
     --radius: 0.85rem;
-    --font-heading: "Fraunces", ui-serif, Georgia, serif;
-    --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
-    --font-display: "Fraunces", ui-serif, Georgia, serif;
-    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --font-heading: "Unbounded", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Fraunces", ui-serif, Georgia, serif;
+    --font-display: "Unbounded", ui-sans-serif, system-ui, sans-serif;
+    --font-label: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    /* Ad interiors only: the brand's and retailer's own voice, never Podium's. */
+    --font-campaign: "Helvetica Neue", Helvetica, Arial, sans-serif;
     --sidebar-background: 40 30% 96%;
     --sidebar-foreground: 28 12% 20%;
     --sidebar-primary: 14 54% 40%;
@@ -63,12 +69,39 @@
     --border: 28 10% 20%;
     --input: 28 10% 22%;
     --ring: 14 54% 50%;
+    --link: 19 85% 66%;
   }
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
+  }
+
+  /* Headlines: Unbounded Light, all caps, slightly tighter leading. */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    line-height: 1.1;
+  }
+
+  /* Micro-labels, stats and scores carry the mono face. */
+  .uppercase {
+    font-family: var(--font-label);
+  }
+
+  /* Every button is a control, so it speaks in mono too. */
+  button {
+    font-family: var(--font-label);
+  }
+
+  /* Text links carry the accent. */
+  a {
+    color: hsl(var(--link));
   }
 
   html {
@@ -84,4 +117,25 @@
   ::selection {
     background: hsl(var(--primary) / 0.18);
   }
+}
+
+@layer components {
+  /* Podium's own screen titles. Ad interiors use the campaign face instead. */
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    line-height: 1.1;
+  }
+}
+
+/* Body copy never drops below 15px, so the serif stays readable. */
+.text-sm {
+  font-size: 0.9375rem;
+}
+
+.text-xs {
+  font-size: 0.9375rem;
+  line-height: 1.5;
 }

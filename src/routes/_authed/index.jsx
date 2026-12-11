@@ -63,10 +63,10 @@ function ComposePage() {
     <main className="mx-auto w-full max-w-6xl px-5 pb-24 pt-12 sm:px-8 lg:pt-16">
       <div className="max-w-3xl">
         <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Compose</p>
-        <h1 className="mt-5 font-display text-[40px] leading-[1.02] tracking-[-0.02em] text-foreground sm:text-[56px] lg:text-[64px]">
-          A product, a person,
+        <h1 className="mt-5 font-display text-[30px] text-foreground sm:text-[38px] lg:text-[44px]">
+          Grit meets
           <br />
-          <span className="italic text-primary">and the ad between them.</span>
+          <span className="text-primary">glam.</span>
         </h1>
         <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-muted-foreground">
           Name the product, name the athlete, describe them, add their portrait. We search the web for that
@@ -83,7 +83,7 @@ function ComposePage() {
             submitting={submitting}
           />
           {error ? (
-            <p className="mt-4 rounded-xl border border-destructive/30 bg-destructive/5 px-4 py-3 text-[13px] text-destructive">
+            <p className="mt-4 rounded-xl border border-destructive/30 bg-destructive/5 px-4 py-3 text-[15px] text-destructive">
               {error}
             </p>
           ) : null}

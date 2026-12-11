@@ -25,11 +25,11 @@ export default function AdArchiveCard({ ad }) {
         <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
           {ad.sephora_brand || "Product"}
         </p>
-        <h3 className="mt-1.5 truncate font-display text-lg leading-snug text-foreground">
+        <h3 className="mt-1.5 truncate font-display text-lg text-foreground">
           {ad.sephora_product_name || ad.product_name}
         </h3>
         {ad.slogan ? (
-          <p className="mt-1.5 line-clamp-2 text-[13px] italic leading-snug text-muted-foreground">
+          <p className="mt-1.5 line-clamp-2 text-[15px] italic leading-relaxed text-muted-foreground">
             {ad.slogan}
           </p>
         ) : null}

@@ -133,7 +133,7 @@ export function RegisterPage() {
   if (step === "access_requested") {
     return (
       <AuthLayout icon={UserPlus} title="Access requested" subtitle={`We'll email ${email} when the app owner approves it.`}>
-        <AuthLink to="/login" returnTo={returnTo} className="block text-center text-sm font-medium text-primary hover:underline">
+        <AuthLink to="/login" returnTo={returnTo} className="block text-center text-sm font-medium text-link hover:underline">
           Back to sign in
         </AuthLink>
       </AuthLayout>
@@ -187,7 +187,7 @@ export function RegisterPage() {
           </SubmitButton>
           <p className="mt-4 text-center text-sm text-muted-foreground">
             Didn't receive the code?{" "}
-            <button type="button" onClick={resend} className="font-medium text-primary hover:underline">
+            <button type="button" onClick={resend} className="font-medium text-link hover:underline">
               Resend
             </button>
           </p>

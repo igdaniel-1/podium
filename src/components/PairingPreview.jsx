@@ -1,4 +1,8 @@
 import { cn } from "@/lib/utils";
+import { Image } from "@/components/ui/image";
+
+const SAMPLE_IMAGE =
+  "https://base44.app/api/apps/6b1c3755398021622c884f97/files/mp/public/6b1c3755398021622c884f97/e1c39f6f171202a4034aa11b514be450_chalk-hands.png";
 
 export default function PairingPreview({ productName, athleteName, personDescription, imageUrl }) {
   const isBlank = !productName && !personDescription && !imageUrl;
@@ -17,19 +21,20 @@ export default function PairingPreview({ productName, athleteName, personDescrip
           {imageUrl ? (
             <img src={imageUrl} alt="The person" className="h-full w-full object-cover" />
           ) : (
-            <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-[hsl(40_20%_70%)]">
-              <div className="h-14 w-14 rounded-full border border-dashed border-[hsl(40_20%_70%)]/40" />
-              <span className="text-[10px] uppercase tracking-[0.2em]">Portrait</span>
-            </div>
+            <Image
+              src={SAMPLE_IMAGE}
+              alt="Chalked hands over a chalk bowl"
+              className="h-full w-full object-cover"
+              fittingType="fill"
+            />
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-[hsl(28_14%_10%)] via-transparent to-transparent" />
         </div>
 
         <div className="px-6 pb-7 pt-5 sm:px-7">
-          <p className="text-[10px] uppercase tracking-[0.24em] text-[hsl(40_20%_70%)]">Product</p>
           <h2
             className={cn(
-              "mt-2 font-display text-[26px] leading-[1.15] tracking-[-0.01em] sm:text-[30px]",
+              "mt-2 font-display text-[26px] sm:text-[30px]",
               productName ? "text-[hsl(40_33%_96%)]" : "text-[hsl(40_20%_70%)]/50",
             )}
           >
@@ -38,10 +43,9 @@ export default function PairingPreview({ productName, athleteName, personDescrip
 
           <div className="mt-5 h-px w-full bg-[hsl(40_20%_70%)]/15" />
 
-          <p className="mt-5 text-[10px] uppercase tracking-[0.24em] text-[hsl(40_20%_70%)]">Athlete</p>
           <p
             className={cn(
-              "mt-1 font-display text-[19px] leading-tight",
+              "mt-5 font-display text-[19px]",
               athleteName ? "text-[hsl(40_33%_96%)]" : "text-[hsl(40_20%_70%)]/50",
             )}
           >
@@ -50,7 +54,7 @@ export default function PairingPreview({ productName, athleteName, personDescrip
 
           <p
             className={cn(
-              "mt-3 text-[13.5px] leading-relaxed",
+              "mt-3 text-[15px] leading-relaxed",
               personDescription ? "text-[hsl(40_20%_86%)]" : "text-[hsl(40_20%_70%)]/50",
             )}
           >
@@ -59,7 +63,7 @@ export default function PairingPreview({ productName, athleteName, personDescrip
         </div>
       </div>
 
-      <p className="mt-4 text-[11px] leading-relaxed text-muted-foreground">
+      <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
         After saving, we search the web for that product, write the slogan, and paint the ad.
       </p>
     </div>

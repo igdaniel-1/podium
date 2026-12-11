@@ -46,6 +46,7 @@ export default {
   			border: 'hsl(var(--border))',
   			input: 'hsl(var(--input))',
   			ring: 'hsl(var(--ring))',
+  			link: 'hsl(var(--link))',
   			chart: {
   				'1': 'hsl(var(--chart-1))',
   				'2': 'hsl(var(--chart-2))',
@@ -68,6 +69,8 @@ export default {
   			heading: ['var(--font-heading)'],
   			body: ['var(--font-body)'],
   			display: ['var(--font-display)'],
+  			label: ['var(--font-label)'],
+  			campaign: ['var(--font-campaign)'],
   			mono: ['var(--font-mono)']
   		},
   		keyframes: {

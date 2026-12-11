@@ -49,7 +49,7 @@ export default function PairingForm({ value, onChange, onSubmit, submitting }) {
         />
       </Step>
 
-      <Step index="02" title="Athlete Information">
+      <Step index="02" title="Describe the Ad">
         <Textarea
           value={value.personDescription}
           onChange={(event) => onChange({ personDescription: event.target.value })}
@@ -91,15 +91,15 @@ export default function PairingForm({ value, onChange, onSubmit, submitting }) {
       </Step>
 
       <div className="mt-2 flex flex-col gap-3 border-t border-border/80 pt-7 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xs leading-relaxed text-muted-foreground">
+        <p className="text-[15px] leading-relaxed text-muted-foreground">
           All five parts are needed before a pairing can be saved.
         </p>
         <button
           type="submit"
           disabled={!canSubmit}
-          className="inline-flex h-11 items-center justify-center rounded-full bg-foreground px-7 text-[13px] font-medium tracking-wide text-background transition-all hover:bg-primary disabled:cursor-not-allowed disabled:bg-foreground/20 disabled:text-foreground/40"
+          className="inline-flex h-11 items-center justify-center rounded-full bg-foreground px-7 font-label text-[15px] font-medium tracking-wide text-background transition-all hover:bg-primary disabled:cursor-not-allowed disabled:bg-foreground/20 disabled:text-foreground/40"
         >
-          {submitting ? "Saving…" : "Save pairing"}
+          {submitting ? "Saving…" : "Go"}
         </button>
       </div>
     </form>

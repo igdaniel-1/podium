@@ -11,10 +11,10 @@ export default function AdCanvas({ ad }) {
           className="h-full w-full object-cover"
         />
         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent px-6 pb-7 pt-24 sm:px-8">
-          <p className="text-[10px] uppercase tracking-[0.28em] text-white/60">
+          <p className="font-campaign text-[11px] font-medium uppercase tracking-[0.22em] text-white/70">
             {ad.sephora_brand || "Sephora"}
           </p>
-          <p className="mt-2 max-w-md font-display text-[24px] italic leading-[1.2] text-white sm:text-[28px]">
+          <p className="mt-2 max-w-md font-campaign text-[25px] font-medium leading-tight tracking-[-0.01em] text-white sm:text-[29px]">
             {ad.slogan}
           </p>
         </div>

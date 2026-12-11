@@ -46,7 +46,7 @@ export function ArchiveGrid() {
         </p>
         <Link
           to="/"
-          className="mt-6 inline-flex h-10 items-center rounded-full bg-foreground px-6 text-[13px] font-medium text-background transition-colors hover:bg-primary"
+          className="mt-6 inline-flex h-10 items-center rounded-full bg-foreground px-6 text-[15px] font-medium text-background transition-colors hover:bg-primary"
         >
           Compose a pairing
         </Link>

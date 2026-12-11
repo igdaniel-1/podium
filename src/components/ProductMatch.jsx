@@ -23,8 +23,8 @@ export default function ProductMatch({ ad }) {
           <p className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
             {ad.sephora_brand || "Product"}
           </p>
-          <h3 className="mt-1 font-display text-[17px] leading-snug text-foreground">{name}</h3>
-          <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12.5px] text-muted-foreground">
+          <h3 className="mt-1 font-display text-[17px] text-foreground">{name}</h3>
+          <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 font-label text-[12.5px] text-muted-foreground">
             {ad.sephora_price ? <span className="font-medium text-foreground">{ad.sephora_price}</span> : null}
             {typeof ad.sephora_rating === "number" ? (
               <span className="inline-flex items-center gap-1">
@@ -40,7 +40,7 @@ export default function ProductMatch({ ad }) {
       </div>
 
       {ad.sephora_match_note ? (
-        <p className="mt-4 border-t border-border/70 pt-4 text-[12.5px] leading-relaxed text-muted-foreground">
+        <p className="mt-4 border-t border-border/70 pt-4 text-[15px] leading-relaxed text-muted-foreground">
           {ad.sephora_match_note}
         </p>
       ) : null}
@@ -50,7 +50,7 @@ export default function ProductMatch({ ad }) {
           href={ad.sephora_url}
           target="_blank"
           rel="noreferrer"
-          className="mt-4 inline-flex items-center gap-1.5 text-[12.5px] font-medium text-primary underline decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary"
+          className="mt-4 inline-flex items-center gap-1.5 text-[15px] font-medium text-link underline decoration-link/40 underline-offset-4 transition-colors hover:decoration-link"
         >
           View product page
           <ExternalLink className="h-3 w-3" strokeWidth={2} />
