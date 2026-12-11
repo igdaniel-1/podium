@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 import { Image } from "@/components/ui/image";
 
 const SAMPLE_IMAGE =
-  "https://base44.app/api/apps/6b1c3755398021622c884f97/files/mp/public/6b1c3755398021622c884f97/e1c39f6f171202a4034aa11b514be450_chalk-hands.png";
+  "https://base44.app/api/apps/6b1c3755398021622c884f97/files/mp/public/6b1c3755398021622c884f97/94a0691e3377e04237918e7dac9d0189_athlete-portrait.png";
 
 export default function PairingPreview({ productName, athleteName, personDescription, imageUrl }) {
   const isBlank = !productName && !personDescription && !imageUrl;
@@ -23,7 +23,7 @@ export default function PairingPreview({ productName, athleteName, personDescrip
           ) : (
             <Image
               src={SAMPLE_IMAGE}
-              alt="Chalked hands over a chalk bowl"
+              alt="An athlete in profile with a hand raised toward her face"
               className="h-full w-full object-cover"
               fittingType="fill"
             />
