@@ -1,10 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { LogOut } from "lucide-react";
-import { useAuth } from "@/lib/AuthContext";
 
 export default function Layout({ children }) {
-  const { logout } = useAuth();
-
   return (
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-30 border-b border-border/70 bg-background/80 backdrop-blur-md">
@@ -37,14 +33,6 @@ export default function Layout({ children }) {
               </Link>
             </nav>
           </div>
-          <button
-            type="button"
-            onClick={() => logout()}
-            className="flex items-center gap-2 rounded-full px-3 py-1.5 font-label text-[13px] text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-          >
-            <LogOut className="h-3.5 w-3.5" strokeWidth={1.6} />
-            Sign out
-          </button>
         </div>
       </header>
 

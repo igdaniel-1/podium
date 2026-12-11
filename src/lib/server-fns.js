@@ -1,6 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { requireUser } from "@/lib/auth-middleware";
 
 const researchSchema = {
   type: "object",
@@ -20,7 +19,6 @@ const researchSchema = {
 };
 
 export const createAd = createServerFn({ method: "POST" })
-  .middleware([requireUser])
   .validator(
     z.object({
       productName: z.string().trim().min(1).max(120),
@@ -45,7 +43,6 @@ export const createAd = createServerFn({ method: "POST" })
   });
 
 export const researchProduct = createServerFn({ method: "POST" })
-  .middleware([requireUser])
   .validator(z.object({ id: z.string().min(1) }))
   .handler(async ({ data, context }) => {
     const base44 = context.getBase44();
@@ -99,7 +96,6 @@ Return only the JSON object.`,
   });
 
 export const paintAd = createServerFn({ method: "POST" })
-  .middleware([requireUser])
   .validator(z.object({ id: z.string().min(1) }))
   .handler(async ({ data, context }) => {
     const base44 = context.getBase44();
@@ -186,7 +182,6 @@ function formatNotionProperty(prop) {
 }
 
 export const searchAthletes = createServerFn({ method: "POST" })
-  .middleware([requireUser])
   .validator(z.object({ query: z.string().trim().max(120) }))
   .handler(async ({ data, context }) => {
     const connection = await context
@@ -265,7 +260,6 @@ function parseNotionNumber(prop) {
 }
 
 export const searchBusinesses = createServerFn({ method: "POST" })
-  .middleware([requireUser])
   .validator(
     z.object({
       query: z.string().trim().max(120),
