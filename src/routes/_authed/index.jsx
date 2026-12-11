@@ -10,7 +10,7 @@ import { FILE_FORMATS } from "@/components/FileFormatSelect";
 export const Route = createFileRoute("/_authed/")({
   head: () => ({
     meta: [
-      { title: "Compose a pairing — Pairing" },
+      { title: "Podium" },
       { name: "description", content: "Name a product, name the athlete, describe them, add their portrait. We search the web for the product and paint the ad." },
     ],
   }),
