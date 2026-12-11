@@ -250,16 +250,18 @@ function parseNotionNumber(prop) {
   const text = formatNotionProperty(prop);
   if (!text) return null;
   const compact = text.replace(/,/g, "");
-  // Prefer a dollar amount, including a range whose unit trails it ("$10–25K" -> 10000).
+  // Prefer a dollar amount; a trailing unit may belong to a range ("$10–25K" -> 10000).
   const match =
-    compact.match(/\$\s*(\d+(?:\.\d+)?)(?:\s*[–—-]\s*\d+(?:\.\d+)?)?\s*([kKmM])?/) ||
-    compact.match(/(\d+(?:\.\d+)?)(?:\s*[–—-]\s*\d+(?:\.\d+)?)?\s*([kKmM])?/);
+    compact.match(/\$\s*(\d+(?:\.\d+)?)(?:\s*[–—-]\s*(\d+(?:\.\d+)?))?\s*([kKmM])?/) ||
+    compact.match(/(\d+(?:\.\d+)?)(?:\s*[–—-]\s*(\d+(?:\.\d+)?))?\s*([kKmM])?/);
   if (!match) return null;
   const base = Number(match[1]);
-  const unit = (match[2] || "").toLowerCase();
-  if (unit === "k") return Math.round(base * 1000);
-  if (unit === "m") return Math.round(base * 1000000);
-  return Math.round(base);
+  const rangeEnd = match[2] === undefined ? null : Number(match[2]);
+  const unit = (match[3] || "").toLowerCase();
+  // "$10–25K": the unit applies to both ends. "$500–2K": only the last one carries it.
+  const sharesUnit = rangeEnd === null || base <= rangeEnd;
+  const multiplier = !sharesUnit ? 1 : unit === "k" ? 1000 : unit === "m" ? 1000000 : 1;
+  return Math.round(base * multiplier);
 }
 
 export const searchBusinesses = createServerFn({ method: "POST" })
