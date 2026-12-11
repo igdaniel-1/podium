@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 
 export default function AthleteSearch({ selected, onSelect }) {
   const search = useServerFn(searchAthletes);
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(selected || "");
   const [results, setResults] = useState([]);
   const [connected, setConnected] = useState(true);
   const [loading, setLoading] = useState(true);
@@ -37,7 +37,7 @@ export default function AthleteSearch({ selected, onSelect }) {
   }, [query]);
 
   return (
-    <div className="mt-3 space-y-2">
+    <div className="space-y-2">
       <div className="relative">
         <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/60" />
         <Input
@@ -51,7 +51,7 @@ export default function AthleteSearch({ selected, onSelect }) {
 
       {!connected ? (
         <p className="text-[12px] leading-relaxed text-muted-foreground">
-          The athlete database isn't connected yet. You can still type a name above.
+          The athlete database isn't connected yet.
         </p>
       ) : error ? (
         <p className="text-[12px] leading-relaxed text-destructive">{error}</p>
@@ -65,7 +65,10 @@ export default function AthleteSearch({ selected, onSelect }) {
             <li key={athlete.id}>
               <button
                 type="button"
-                onClick={() => onSelect(athlete.name)}
+                onClick={() => {
+                  setQuery(athlete.name);
+                  onSelect(athlete.name);
+                }}
                 className={cn(
                   "w-full px-4 py-2.5 text-left transition-colors hover:bg-primary/5",
                   selected === athlete.name && "bg-primary/5",
