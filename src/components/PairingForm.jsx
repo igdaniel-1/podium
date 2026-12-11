@@ -2,6 +2,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import PortraitUpload from "@/components/PortraitUpload";
+import FileFormatSelect from "@/components/FileFormatSelect";
 
 function Step({ index, title, children }) {
   return (
@@ -21,6 +22,8 @@ export default function PairingForm({ value, onChange, onSubmit, submitting }) {
     value.athleteName.trim() &&
     value.personDescription.trim() &&
     value.file &&
+    value.fileFormat &&
+    (value.fileFormat !== "other" || value.customRatio.trim()) &&
     !submitting;
 
   return (
@@ -73,9 +76,18 @@ export default function PairingForm({ value, onChange, onSubmit, submitting }) {
         />
       </Step>
 
+      <Step index="05" title="File Format">
+        <FileFormatSelect
+          value={value.fileFormat}
+          onChange={(fileFormat) => onChange({ fileFormat })}
+          customRatio={value.customRatio}
+          onCustomRatioChange={(customRatio) => onChange({ customRatio })}
+        />
+      </Step>
+
       <div className="mt-2 flex flex-col gap-3 border-t border-border/80 pt-7 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs leading-relaxed text-muted-foreground">
-          All four parts are needed before a pairing can be saved.
+          All five parts are needed before a pairing can be saved.
         </p>
         <button
           type="submit"

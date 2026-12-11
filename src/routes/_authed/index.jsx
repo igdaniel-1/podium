@@ -5,6 +5,7 @@ import { base44 } from "@/api/base44Client";
 import { createAd } from "@/lib/server-fns";
 import PairingForm from "@/components/PairingForm";
 import PairingPreview from "@/components/PairingPreview";
+import { FILE_FORMATS } from "@/components/FileFormatSelect";
 
 export const Route = createFileRoute("/_authed/")({
   head: () => ({
@@ -25,6 +26,8 @@ function ComposePage() {
     personDescription: "",
     file: null,
     imageUrl: "",
+    fileFormat: "ig-story",
+    customRatio: "",
   });
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
@@ -36,12 +39,17 @@ function ComposePage() {
     setError("");
     try {
       const { file_uri } = await base44.integrations.Core.UploadPrivateFile({ file: value.file });
+      const format = FILE_FORMATS.find((item) => item.value === value.fileFormat) || FILE_FORMATS[0];
+      const isCustom = format.value === "other";
+      const aspectRatio = isCustom ? value.customRatio.trim() : format.ratio;
       const { id } = await create({
         data: {
           productName: value.productName.trim(),
           athleteName: value.athleteName.trim(),
           personDescription: value.personDescription.trim(),
           personImageUri: file_uri,
+          fileFormat: isCustom ? `Custom ratio (${aspectRatio})` : format.label,
+          fileAspectRatio: aspectRatio,
         },
       });
       navigate({ to: "/ads/$adId", params: { adId: id } });
