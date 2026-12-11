@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-export default function PairingPreview({ productName, personDescription, imageUrl }) {
+export default function PairingPreview({ productName, athleteName, personDescription, imageUrl }) {
   const isBlank = !productName && !personDescription && !imageUrl;
 
   return (
@@ -38,13 +38,23 @@ export default function PairingPreview({ productName, personDescription, imageUr
 
           <div className="mt-5 h-px w-full bg-[hsl(40_20%_70%)]/15" />
 
+          <p className="mt-5 text-[10px] uppercase tracking-[0.24em] text-[hsl(40_20%_70%)]">Athlete</p>
           <p
             className={cn(
-              "mt-5 text-[13.5px] leading-relaxed",
+              "mt-1 font-display text-[19px] leading-tight",
+              athleteName ? "text-[hsl(40_33%_96%)]" : "text-[hsl(40_20%_70%)]/50",
+            )}
+          >
+            {athleteName || "Athlete name"}
+          </p>
+
+          <p
+            className={cn(
+              "mt-3 text-[13.5px] leading-relaxed",
               personDescription ? "text-[hsl(40_20%_86%)]" : "text-[hsl(40_20%_70%)]/50",
             )}
           >
-            {personDescription || "Describe the person and this space fills in as you type."}
+            {personDescription || "Describe the athlete and this space fills in as you type."}
           </p>
         </div>
       </div>

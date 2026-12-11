@@ -16,7 +16,12 @@ function Step({ index, title, children }) {
 }
 
 export default function PairingForm({ value, onChange, onSubmit, submitting }) {
-  const canSubmit = value.productName.trim() && value.personDescription.trim() && value.file && !submitting;
+  const canSubmit =
+    value.productName.trim() &&
+    value.athleteName.trim() &&
+    value.personDescription.trim() &&
+    value.file &&
+    !submitting;
 
   return (
     <form
@@ -36,7 +41,17 @@ export default function PairingForm({ value, onChange, onSubmit, submitting }) {
         />
       </Step>
 
-      <Step index="02" title="Person">
+      <Step index="02" title="Athlete Name">
+        <Input
+          value={value.athleteName}
+          onChange={(event) => onChange({ athleteName: event.target.value })}
+          placeholder="Jordan Ellis"
+          maxLength={120}
+          className="h-12 rounded-xl border-input bg-background/60 px-4 text-[15px] placeholder:text-muted-foreground/60 focus-visible:ring-primary/30"
+        />
+      </Step>
+
+      <Step index="03" title="Athlete Information">
         <Textarea
           value={value.personDescription}
           onChange={(event) => onChange({ personDescription: event.target.value })}
@@ -50,7 +65,7 @@ export default function PairingForm({ value, onChange, onSubmit, submitting }) {
         </p>
       </Step>
 
-      <Step index="03" title="Portrait">
+      <Step index="04" title="Portrait">
         <PortraitUpload
           imageUrl={value.imageUrl}
           onFile={(file) => onChange({ file, imageUrl: file ? URL.createObjectURL(file) : "" })}
@@ -60,7 +75,7 @@ export default function PairingForm({ value, onChange, onSubmit, submitting }) {
 
       <div className="mt-2 flex flex-col gap-3 border-t border-border/80 pt-7 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs leading-relaxed text-muted-foreground">
-          All three parts are needed before a pairing can be saved.
+          All four parts are needed before a pairing can be saved.
         </p>
         <button
           type="submit"

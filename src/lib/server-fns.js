@@ -24,6 +24,7 @@ export const createAd = createServerFn({ method: "POST" })
   .validator(
     z.object({
       productName: z.string().trim().min(1).max(120),
+      athleteName: z.string().trim().min(1).max(120),
       personDescription: z.string().trim().min(1).max(1200),
       personImageUri: z.string().min(1).max(600),
     }),
@@ -31,6 +32,7 @@ export const createAd = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const ad = await context.getBase44().entities.Ad.create({
       product_name: data.productName,
+      athlete_name: data.athleteName,
       person_description: data.personDescription,
       person_image_uri: data.personImageUri,
       status: "draft",
@@ -67,9 +69,10 @@ Report:
 - found: true if you found it on Sephora, otherwise false
 
 TASK 2 — Write the advertising slogan.
-Write one slogan for a beauty advertisement that pairs that product with this person:
-"${ad.person_description}"
-Rules: use the product name (or brand) and something specific from the person's description; maximum 9 words; present tense; confident campaign voice; no hashtags, no quotation marks, no emojis, no call to action, no period at the end.
+Write one slogan for a beauty advertisement that pairs that product with this athlete.
+Athlete name: "${ad.athlete_name || "the athlete"}"
+Athlete information: "${ad.person_description}"
+Rules: write the slogan in the tone, personality and energy of the athlete information, as if written for ${ad.athlete_name || "the athlete"} by name; use the product name (or brand); maximum 9 words; present tense; confident campaign voice; no hashtags, no quotation marks, no emojis, no call to action, no period at the end.
 
 Return only the JSON object.`,
     });

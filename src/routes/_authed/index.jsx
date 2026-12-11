@@ -19,7 +19,13 @@ export const Route = createFileRoute("/_authed/")({
 function ComposePage() {
   const navigate = useNavigate();
   const create = useServerFn(createAd);
-  const [value, setValue] = useState({ productName: "", personDescription: "", file: null, imageUrl: "" });
+  const [value, setValue] = useState({
+    productName: "",
+    athleteName: "",
+    personDescription: "",
+    file: null,
+    imageUrl: "",
+  });
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
 
@@ -33,6 +39,7 @@ function ComposePage() {
       const { id } = await create({
         data: {
           productName: value.productName.trim(),
+          athleteName: value.athleteName.trim(),
           personDescription: value.personDescription.trim(),
           personImageUri: file_uri,
         },
@@ -75,6 +82,7 @@ function ComposePage() {
         </div>
         <PairingPreview
           productName={value.productName}
+          athleteName={value.athleteName}
           personDescription={value.personDescription}
           imageUrl={value.imageUrl}
         />

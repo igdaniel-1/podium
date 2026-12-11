@@ -7,9 +7,13 @@
       "type": "string",
       "title": "Product name entered"
     },
+    "athlete_name": {
+      "type": "string",
+      "title": "Athlete name"
+    },
     "person_description": {
       "type": "string",
-      "title": "Person description"
+      "title": "Athlete information"
     },
     "person_image_uri": {
       "type": "string",
