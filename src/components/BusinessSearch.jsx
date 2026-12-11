@@ -4,6 +4,15 @@ import { Search } from "lucide-react";
 import { searchBusinesses } from "@/lib/server-fns";
 import { Input } from "@/components/ui/input";
 
+// Accepts a plain number as well as "500K", "1.5M" or "1,000,000".
+function parseAmount(value) {
+  const match = value.trim().replace(/,/g, "").match(/^(\d+(?:\.\d+)?)\s*([kKmM])?$/);
+  if (!match) return undefined;
+  const unit = (match[2] || "").toLowerCase();
+  const multiplier = unit === "k" ? 1000 : unit === "m" ? 1000000 : 1;
+  return Math.trunc(Number(match[1]) * multiplier);
+}
+
 export default function BusinessSearch() {
   const search = useServerFn(searchBusinesses);
   const [query, setQuery] = useState("");
@@ -17,16 +26,9 @@ export default function BusinessSearch() {
   const [followerInput, setFollowerInput] = useState("");
   const [followerField, setFollowerField] = useState(null);
   const trimmedQuery = query.trim();
-  const parsedCost = Number(costInput.trim());
-  const maxCost =
-    costInput.trim() !== "" && Number.isFinite(parsedCost) && parsedCost >= 0
-      ? Math.trunc(parsedCost)
-      : undefined;
-  const parsedFollowers = Number(followerInput.trim());
-  const minFollowers =
-    followerInput.trim() !== "" && Number.isFinite(parsedFollowers) && parsedFollowers >= 0
-      ? Math.trunc(parsedFollowers)
-      : undefined;
+  const maxCost = parseAmount(costInput);
+  const minFollowers = parseAmount(followerInput);
+  const bothFilters = maxCost !== undefined && minFollowers !== undefined;
   const [refreshKey, setRefreshKey] = useState(0);
   const [isSample, setIsSample] = useState(false);
   const hasCriteria =
@@ -109,13 +111,12 @@ export default function BusinessSearch() {
           </label>
           <Input
             id="cost-per-feature"
-            type="number"
+            type="text"
             inputMode="numeric"
-            min={0}
-            step={1}
+            maxLength={20}
             value={costInput}
-            onChange={(event) => setCostInput(event.target.value.replace(/[^\d]/g, ""))}
-            placeholder="Max cost"
+            onChange={(event) => setCostInput(event.target.value)}
+            placeholder="Max, e.g. 15000"
             className="h-11 rounded-xl border-input bg-background/60 px-4 text-[14px] placeholder:text-muted-foreground/60 focus-visible:ring-primary/30"
           />
         </div>
@@ -128,13 +129,12 @@ export default function BusinessSearch() {
           </label>
           <Input
             id="follower-count"
-            type="number"
+            type="text"
             inputMode="numeric"
-            min={0}
-            step={1}
+            maxLength={20}
             value={followerInput}
-            onChange={(event) => setFollowerInput(event.target.value.replace(/[^\d]/g, ""))}
-            placeholder="Min followers"
+            onChange={(event) => setFollowerInput(event.target.value)}
+            placeholder="Min, e.g. 500K"
             className="h-11 rounded-xl border-input bg-background/60 px-4 text-[14px] placeholder:text-muted-foreground/60 focus-visible:ring-primary/30"
           />
         </div>
@@ -158,6 +158,13 @@ export default function BusinessSearch() {
       {minFollowers !== undefined && followerField === null ? (
         <p className="mt-3 text-[12px] leading-relaxed text-muted-foreground">
           This table has no follower count field yet, so the follower filter has nothing to compare against.
+        </p>
+      ) : null}
+
+      {bothFilters && !loading && rows.length > 0 ? (
+        <p className="mt-6 text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+          {rows.length} matching both: cost at or below {maxCost.toLocaleString("en-US")} and{" "}
+          {minFollowers.toLocaleString("en-US")}+ followers
         </p>
       ) : null}
 

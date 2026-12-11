@@ -334,6 +334,7 @@ export const searchBusinesses = createServerFn({ method: "POST" })
       followers: followerField ? parseNotionNumber(page.properties?.[followerField]) : null,
     }));
 
+    // Both filters apply together: cost at or below maxCost AND followers at or above minFollowers.
     const filtered = mapped.filter((row) => {
       if (data.maxCost !== undefined && (row.cost === null || row.cost > data.maxCost)) return false;
       if (data.minFollowers !== undefined && (row.followers === null || row.followers < data.minFollowers))
