@@ -119,10 +119,13 @@ export const paintAd = createServerFn({ method: "POST" })
       ? `The second reference image is the exact product (${productLabel}); reproduce its real packaging, shape, colour and label faithfully.`
       : `The product is ${productLabel}; render its packaging as a realistic premium beauty product.`;
 
+    const [ratioWidth, ratioHeight] = (ad.file_aspect_ratio || "4:5").split(":").map(Number);
+    const orientation = ratioWidth && ratioHeight && ratioWidth > ratioHeight ? "horizontal" : "vertical";
+
     const prompt = `Create a high-end beauty advertisement photograph.
 The first reference image is the model: preserve their face, hair, age, build, skin tone and expression exactly as shown. Details about them: ${ad.person_description}
 ${productLine}
-Composition: vertical ${ad.file_aspect_ratio || "4:5"} advertising frame${ad.file_format ? ` for ${ad.file_format}` : ""}, the model from the chest up at a three-quarter angle, holding the product up near the face so it is clearly visible and in focus, with calm negative space in the upper third.
+Composition: ${orientation} ${ad.file_aspect_ratio || "4:5"} advertising frame${ad.file_format ? ` for ${ad.file_format}` : ""}, the model from the chest up at a three-quarter angle, holding the product up near the face so it is clearly visible and in focus, with calm negative space in the upper third.
 Lighting: soft directional studio light with a warm rim light, gentle shadow, neutral gradient backdrop.
 Style: luxury cosmetics campaign photography, shallow depth of field, crisp skin texture and packaging detail, editorial colour grade.
 No text, no headline, no watermark, no extra logos.`;

@@ -13,6 +13,7 @@ export const FILE_FORMATS = [
   { value: "fb-post", label: "Facebook Post — 4:5 (1080 × 1350 px)", ratio: "4:5" },
   { value: "tiktok", label: "TikTok — 1080 × 1920 px (9:16)", ratio: "9:16" },
   { value: "fb-story", label: "Facebook Story — 1080 × 1920 px (9:16)", ratio: "9:16" },
+  { value: "x-post", label: "X Post — 1200 × 675 px (16:9)", ratio: "16:9" },
   { value: "other", label: "Other (enter custom ratio)", ratio: "" },
 ];
 
