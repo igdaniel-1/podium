@@ -245,9 +245,28 @@ export const searchAthletes = createServerFn({ method: "POST" })
     return { connected: true, results };
   });
 
+function parseNotionCost(prop) {
+  if (!prop) return null;
+  if (prop.type === "number") return typeof prop.number === "number" ? prop.number : null;
+  const text = formatNotionProperty(prop);
+  if (!text) return null;
+  const match = text.replace(/,/g, "").match(/(\d+(?:\.\d+)?)\s*([kKmM])?/);
+  if (!match) return null;
+  const base = Number(match[1]);
+  const unit = (match[2] || "").toLowerCase();
+  if (unit === "k") return base * 1000;
+  if (unit === "m") return base * 1000000;
+  return base;
+}
+
 export const searchBusinesses = createServerFn({ method: "POST" })
   .middleware([requireUser])
-  .validator(z.object({ query: z.string().trim().max(120) }))
+  .validator(
+    z.object({
+      query: z.string().trim().max(120),
+      maxCost: z.number().int().min(0).max(100000000).optional(),
+    }),
+  )
   .handler(async ({ data, context }) => {
     const connection = await context
       .getBase44()
@@ -273,8 +292,9 @@ export const searchBusinesses = createServerFn({ method: "POST" })
     const properties = schema.properties || {};
     const titleKey = Object.entries(properties).find(([, prop]) => prop.type === "title")?.[0];
     const columns = Object.keys(properties);
+    const costField = columns.find((column) => /cost/i.test(column)) || null;
 
-    const body = { page_size: 20 };
+    const body = { page_size: data.maxCost === undefined ? 20 : 100 };
     if (data.query && titleKey) {
       body.filter = { property: titleKey, title: { contains: data.query } };
     }
@@ -287,14 +307,23 @@ export const searchBusinesses = createServerFn({ method: "POST" })
     if (!rowsRes.ok) throw new Error(`Notion ${rowsRes.status}`);
     const rows = await rowsRes.json();
 
+    const mapped = (rows.results || []).map((page) => ({
+      id: page.id,
+      values: Object.fromEntries(
+        columns.map((column) => [column, formatNotionProperty(page.properties?.[column])]),
+      ),
+      cost: costField ? parseNotionCost(page.properties?.[costField]) : null,
+    }));
+
+    const filtered =
+      data.maxCost === undefined
+        ? mapped
+        : mapped.filter((row) => row.cost !== null && row.cost <= data.maxCost);
+
     return {
       connected: true,
       columns,
-      rows: (rows.results || []).map((page) => ({
-        id: page.id,
-        values: Object.fromEntries(
-          columns.map((column) => [column, formatNotionProperty(page.properties?.[column])]),
-        ),
-      })),
+      costField,
+      rows: filtered.slice(0, 20).map(({ cost, ...row }) => row),
     };
   });

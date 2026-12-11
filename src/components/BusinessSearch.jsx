@@ -12,7 +12,14 @@ export default function BusinessSearch() {
   const [connected, setConnected] = useState(true);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [costInput, setCostInput] = useState("");
+  const [costField, setCostField] = useState(null);
   const trimmedQuery = query.trim();
+  const parsedCost = Number(costInput.trim());
+  const maxCost =
+    costInput.trim() !== "" && Number.isFinite(parsedCost) && parsedCost >= 0
+      ? Math.trunc(parsedCost)
+      : undefined;
 
   useEffect(() => {
     if (!trimmedQuery) {
@@ -28,10 +35,11 @@ export default function BusinessSearch() {
       setLoading(true);
       setError("");
       try {
-        const res = await search({ data: { query: trimmedQuery } });
+        const res = await search({ data: { query: trimmedQuery, maxCost } });
         if (!active) return;
         setConnected(res.connected);
         setColumns(res.columns);
+        setCostField(res.costField || null);
         setRows(res.rows);
       } catch (err) {
         if (active) setError("The businesses database is unavailable right now.");
@@ -44,20 +52,47 @@ export default function BusinessSearch() {
       active = false;
       clearTimeout(timer);
     };
-  }, [trimmedQuery]);
+  }, [trimmedQuery, maxCost]);
 
   return (
     <div className="mt-9">
-      <div className="relative max-w-xl">
-        <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/60" />
-        <Input
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search businesses"
-          maxLength={120}
-          className="h-11 rounded-xl border-input bg-background/60 pl-10 pr-4 text-[14px] placeholder:text-muted-foreground/60 focus-visible:ring-primary/30"
-        />
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end">
+        <div className="relative w-full max-w-xl">
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/60" />
+          <Input
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Search businesses"
+            maxLength={120}
+            className="h-11 rounded-xl border-input bg-background/60 pl-10 pr-4 text-[14px] placeholder:text-muted-foreground/60 focus-visible:ring-primary/30"
+          />
+        </div>
+        <div className="w-full sm:w-[200px]">
+          <label
+            htmlFor="cost-per-feature"
+            className="mb-1.5 block text-[10px] uppercase tracking-[0.2em] text-muted-foreground"
+          >
+            Cost per Feature
+          </label>
+          <Input
+            id="cost-per-feature"
+            type="number"
+            inputMode="numeric"
+            min={0}
+            step={1}
+            value={costInput}
+            onChange={(event) => setCostInput(event.target.value.replace(/[^\d]/g, ""))}
+            placeholder="Max cost"
+            className="h-11 rounded-xl border-input bg-background/60 px-4 text-[14px] placeholder:text-muted-foreground/60 focus-visible:ring-primary/30"
+          />
+        </div>
       </div>
+
+      {maxCost !== undefined && costField === null ? (
+        <p className="mt-3 text-[12px] leading-relaxed text-muted-foreground">
+          This table has no Est. Cost field yet, so the cost filter has nothing to compare against.
+        </p>
+      ) : null}
 
       {!trimmedQuery ? (
         <p className="mt-6 text-[13px] leading-relaxed text-muted-foreground">
