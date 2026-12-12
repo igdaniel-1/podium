@@ -1,10 +1,12 @@
-# Podium
-### Grit Meets Glam
+# podium
+### the marketing platform where grit meets glam
+
+the [app](https://podiumm.base44.app/) is live on base44
 
 ### Built for the localhost:NYC x Base44 Madison Avenue Media & Advertising Hackathon
 More info on the hackathon [here](https://localhost-nyc.com/hackathons/madison-avenue-the-media-and-advertising-hackathon-powered-b).
 
-## Video Demo
+## video demo
 Click to Play (opens new page)
 
 
