@@ -8,7 +8,7 @@ More info on the hackathon [here](https://localhost-nyc.com/hackathons/madison-a
 Click to Play (opens new page)
 
 
-[![Watch the demo](/images/ASL_translate_i_widescreen.png)]([https://drive.google.com/file/d/1rAt8noJlOjkZhd_CKiujaat4O3Tz4XtV/preview])
+[![Watch the demo](image.png)]([https://drive.google.com/file/d/1rAt8noJlOjkZhd_CKiujaat4O3Tz4XtV/preview])
 For the link to the video demo of the application, click [here](https://drive.google.com/file/d/1eyK5r6U53_629ElecI6n4bfW_i4ywR-w/view?usp=sharing).
 
 
