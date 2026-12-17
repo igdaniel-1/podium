@@ -1,7 +1,10 @@
-# podium
-### the marketing platform where grit meets glam
+# podium  -  where grit meets glam
+### an advertisement platform connecting female professional athletes with beauty brand partnerships
 
-the [app](https://podiumm.base44.app/) is live on base44
+check out our [app](https://podiumm.base44.app/) live on base44
+
+The face of advertisements is changing. With the exponential rise in popularity of the WNBA, NWSL, and professional women’s sports organizations at large, major brands are looking to create partnerships in the new era of sports. 
+
 
 ### Built for the localhost:NYC x Base44 Madison Avenue Media & Advertising Hackathon
 More info on the hackathon [here](https://localhost-nyc.com/hackathons/madison-avenue-the-media-and-advertising-hackathon-powered-b).
@@ -10,14 +13,27 @@ More info on the hackathon [here](https://localhost-nyc.com/hackathons/madison-a
 Click to Play (opens new page)
 
 
-[![Watch the demo](image.png)]([https://drive.google.com/file/d/1rAt8noJlOjkZhd_CKiujaat4O3Tz4XtV/preview])
+[![Watch the demo](images/video_thumbnail.png)]([https://drive.google.com/file/d/1rAt8noJlOjkZhd_CKiujaat4O3Tz4XtV/preview])
 For the link to the video demo of the application, click [here](https://drive.google.com/file/d/1eyK5r6U53_629ElecI6n4bfW_i4ywR-w/view?usp=sharing).
 
 
 ## Results
-![Angel Reese](angelreese.png "Angel Reese")
-![Archived Campaigns](archive.png "Archived Campaigns")
+Using our advertisement composition suite, anyone can create a proof-of-concept beauty campaign. 
 
+Examples below have been created using publically available data and photo references to display non-existent campaign partnerships.
+
+![Angel Reese](images/angelreese.png "Angel Reese")
+![Archived Campaigns](images/archive.png "Archived Campaigns")
+
+
+## Using Podium
+If you work in brand ambassador acquisition, Podium is the perfect coworker to search for new brand partnerships! For brands looking to partner with a professional athlete, Podium offers a rolodex of registered ad-partners. Any athlete who registers for the platform can provide their estimated cost per ad or per campaign. They can supplement this with their social media analytics, follower counts and activity. Podium regularly searches the internet for recent social media and news traction regarding the athlete such as recent accolades. All of this data is provided to brand execs and reps who are searching for that perfect partner.
+
+
+Podium also works for agents and managers of professional athletes. They know their athlete’s talent and just need to find the right brand match to show off her unique flair! Say your girl always has lashes for days – Our advertisement generation platform can draft ad campaign ideas with a multitude of inputted products. You can test out the campaign on our platform so you can be sure your girl is looking her best when she makes that next step in her career!
+
+
+While Podium was designed around fostering partnerships between professional female athletes and brands in the beauty and wellness spaces, the platform is open to everyone with an interest in exploring meaningful and exciting brand partnerships. Podium welcomes creatives of all fields to explore their ideas in our advertisement composition suite.
 
 
 ## Run locally
